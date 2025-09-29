@@ -1,0 +1,68 @@
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: #fdf3d8;
+}
+.expscreen {
+    width: 1280px;
+    height: 720px;
+    background-color: #fff;
+    color: #000;
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* display: none; */
+    user-select: none
+}
+.logo img {
+  padding: 30px 30px 0 30px;
+  max-width: 100%;
+}
+.roundinfo {
+  margin: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid #b2b2b2;
+}
+.roundinfo h1 {
+  background-color: #b2b2b2;
+  color: #000;
+  text-align: center;
+  padding: 8px;
+  font-size: 32px;
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.playerinfo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.playerinfo img {
+  display: block;
+  width: 30%;
+  margin: 10px 0 0 0;
+}
+.playerinfo div {
+  text-align: center;
+}
+.playername {
+  font-size: 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 15px 0 5px 0;
+}
+.playerleague {
+  margin: 0 0 15px 0px;
+}
+.playerinfo button {
+  background-color: #0055b0;
+  color: #fff;
+  padding: 15px;
+  text-transform: uppercase;
+  border: none;
+  margin: 0 0 15px 0;
+  font-weight: bold;
+}
