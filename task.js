@@ -245,3 +245,80 @@ const TTRIALS = [
   {scenario:223,option1:7,option2:8,left_option:7,right_option:8},
   {scenario:224,option1:7,option2:8,left_option:7,right_option:8},
 ];
+
+function start() {
+  const screen = document.getElementById("ltrial");
+  updateFromCurrentLTrial();
+  screen.style.display = "block";
+}
+
+// from https://stackoverflow.com/questions/2450954/how-to-randomize-shuffle-a-javascript-array
+function shuffle(arr) {
+  let array = arr.slice();
+  let currentIndex = array.length;
+
+  // While there remain elements to shuffle...
+  while (currentIndex != 0) {
+
+    // Pick a remaining element...
+    let randomIndex = Math.floor(Math.random() * currentIndex);
+    currentIndex--;
+
+    // And swap it with the current element.
+    [array[currentIndex], array[randomIndex]] = [
+      array[randomIndex], array[currentIndex]];
+  }
+  return array;
+}
+
+// Return shuffled versions
+const SHUFFLED_PLAYERS = shuffle(PLAYERS);
+const SHUFFLED_TTRIALS = shuffle(TTRIALS);
+const SHUFFLED_LTRIALS = shuffle(LTRIALS);
+
+var ltrial = 0;
+var roundnum = [1, 1, 1, 1];
+
+function updateFromCurrentLTrial() {
+  const trial = SHUFFLED_LTRIALS[ltrial];
+  const leftIdx = trial.left_option - 1;
+  const rightIdx = trial.right_option - 1;
+
+  const leftName = SHUFFLED_PLAYERS[leftIdx] ?? "";
+  const rightName = SHUFFLED_PLAYERS[rightIdx] ?? "";
+
+  const leftEl = document.querySelector(".playerleftinfo .playername");
+  const rightEl = document.querySelector(".playerrightinfo .playername");
+
+  if (leftEl) leftEl.textContent = leftName;
+  if (rightEl) rightEl.textContent = rightName;
+
+  const leftImg = document.querySelector(".playerleftinfo img.avatar");
+  const rightImg = document.querySelector(".playerrightinfo img.avatar");
+
+  if (leftImg) leftImg.src = `assets/player${trial.left_option}.png`;
+  if (rightImg) rightImg.src = `assets/player${trial.right_option}.png`;
+
+  const roundNumEl = document.querySelector("span.roundnum");
+  const rn = roundnum[trial.context - 1];
+  roundNumEl.textContent = rn;
+
+  const roundLeagueEl = document.querySelector("span.roundleague");
+  const leagueText = LEAGUES[trial.context - 1];
+  roundLeagueEl.textContent = leagueText;
+
+  let selected_option;
+  const leftButton = document.querySelector(".playerleftinfo button");
+  leftButton.addEventListener("click", function () {
+    selected_option = trial.left_option;
+    showLTrialResults();
+  });
+  
+  const rightButton = document.querySelector(".playerrightinfo button");
+  rightButton.addEventListener("click", function () {
+    selected_option = trial.right_option;
+    showLTrialResults();
+  });
+}
+
+start();

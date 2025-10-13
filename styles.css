@@ -12,7 +12,7 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    /* display: none; */
+    display: none;
     user-select: none
 }
 .logo img {
@@ -24,6 +24,7 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   border: 2px solid #b2b2b2;
+  position: relative;
 }
 .roundinfo h1 {
   background-color: #b2b2b2;
@@ -39,6 +40,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
 }
 .playerinfo img {
   display: block;
@@ -56,13 +58,73 @@ body {
 }
 .playerleague {
   margin: 0 0 15px 0px;
+  color: #FFF;
+  padding: 2px 5px;
+  font-weight: bold;
+  text-transform: uppercase;
 }
 .playerinfo button {
   background-color: #0055b0;
-  color: #fff;
-  padding: 15px;
+  color: #eee;
+  padding: 12px 15px;
   text-transform: uppercase;
   border: none;
   margin: 0 0 15px 0;
   font-weight: bold;
+}
+.playerinfo button:hover {
+  background-color: #326ac8;
+  color: #FFF;
+}
+.noviceleague {
+  background-color: #4DA6FF;
+}
+.intermediateleague {
+  background-color: #3CB371;
+}
+.semiproleague {
+  background-color: #FFA500;
+}
+.professionalleague {
+  background-color: #B22222;
+}
+.choice {
+  visibility: hidden;
+}
+.feedback {
+/*   display: none; */
+}
+img.feedback {
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  top: 170px;
+  right: 180px;
+}
+h2.feedback {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-transform: uppercase;
+  font-weight: bold;
+}
+div.score {
+  position: absolute;
+  top: 200px;
+  font-size: 300%;
+}
+
+.playerleftinfo div.score {
+  right: 60px;
+  transform: translateX(-50%);
+}
+
+.playerrightinfo div.score {
+  left: 60px;
+  transform: translateX(50%);
+}
+
+#trialscore {
+
 }

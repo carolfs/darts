@@ -17,22 +17,28 @@
 </head>
 
 <body>
-  <div class="expscreen">
+  <div id="ltrial" class="expscreen">
     <div class="logo"><img src="assets/odclogo.png" alt="Oakhaven Darts Championship"></div>
     <div class="roundinfo">
       <h1>Round <span class="roundnum">12</span> of 28 — <span class="roundleague">Novice</span> League</h1>
+      <h2 id="resultstitle" class="feedback">Results</h2>
       <div class="playerinfo playerleftinfo">
-        <img src="assets/player1.png" alt="">
+        <img src="" alt="" class="avatar">
         <div class="playername">Ronny Baxter</div>
-        <div class="playerleague">Novice League</div>
-        <button>Choose this player</button>
+        <div class="playerleague noviceleague">Novice</div>
+        <div class="score feedback">45</div>
+        <img src="assets/chosen.png" alt="Chosen" class="feedback">
+        <button class="choice">Choose this player</button>
       </div>
       <div class="playerinfo playerrightinfo">
-        <img src="assets/player2.png" alt="">
+        <img src="" alt="" class="avatar">
         <div class="playername">Ewan Porter</div>
-        <div class="playerleague">Novice League</div>
-        <button>Choose this player</button>
+        <div class="playerleague noviceleague">Novice</div>
+        <div class="score feedback">60</div>
+        <img src="assets/chosen.png" alt="Chosen" class="feedback">
+        <button class="choice">Choose this player</button>
       </div>
+      <div id="trialscore" class="feedback">You scored 60 points in this round.</div>
     </div>
   </div>
   <script src="task.js"></script>
