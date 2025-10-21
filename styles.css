@@ -82,17 +82,17 @@ body {
 .intermediateleague {
   background-color: #3CB371;
 }
-.semiproleague {
+.semi-proleague {
   background-color: #FFA500;
 }
 .professionalleague {
   background-color: #B22222;
 }
 .choice {
-  visibility: hidden;
+  visibility: visible;
 }
 .feedback {
-/*   display: none; */
+  visibility: hidden;
 }
 img.feedback {
   width: 100px;
@@ -111,20 +111,24 @@ h2.feedback {
 }
 div.score {
   position: absolute;
-  top: 200px;
+  top: 140px;
   font-size: 300%;
 }
 
 .playerleftinfo div.score {
-  right: 60px;
+  right: 50px;
   transform: translateX(-50%);
 }
 
 .playerrightinfo div.score {
-  left: 60px;
+  left: 50px;
   transform: translateX(50%);
 }
 
 #trialscore {
-
+  position: absolute;
+  top: 420px;
+  font-size: 200%;
+  width: 100%;
+  text-align: center;
 }

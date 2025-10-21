@@ -306,19 +306,46 @@ function updateFromCurrentLTrial() {
   const roundLeagueEl = document.querySelector("span.roundleague");
   const leagueText = LEAGUES[trial.context - 1];
   roundLeagueEl.textContent = leagueText;
+  const playerLeagueEl = document.querySelectorAll(".playerleague");
+  for (let i = 0; i < playerLeagueEl.length; i++) {
+    const el = playerLeagueEl[i];
+    el.className = `playerleague ${leagueText.toLowerCase()}league`;
+    el.textContent = leagueText;
+  }
 
   let selected_option;
   const leftButton = document.querySelector(".playerleftinfo button");
   leftButton.addEventListener("click", function () {
-    selected_option = trial.left_option;
-    showLTrialResults();
+    selected_option = trial.left_option < trial.right_option ? 1 : 2;
+    showLTrialResults(selected_option);
   });
   
   const rightButton = document.querySelector(".playerrightinfo button");
   rightButton.addEventListener("click", function () {
-    selected_option = trial.right_option;
-    showLTrialResults();
+    selected_option = trial.left_option < trial.right_option ? 2 : 1;
+    showLTrialResults(selected_option);
   });
+}
+
+function showLTrialResults(selected_option) {
+  const trial = SHUFFLED_LTRIALS[ltrial];
+  const leftScoreEl = document.querySelector(".playerleftinfo .score");
+  const leftScore = trial.left_option < trial.right_option ? trial.option1 : trial.option2;
+  leftScoreEl.textContent = leftScore.toString();
+  const rightScoreEl = document.querySelector(".playerrightinfo .score");
+  const rightScore = trial.right_option < trial.left_option ? trial.option1 : trial.option2;
+  rightScoreEl.textContent = rightScore.toString();
+  const choiceEls = document.getElementsByClassName("choice");
+  for (let i = 0; i < choiceEls.length; i++) {
+    choiceEls[i].style.visibility = "hidden";
+  }
+  const tscoreEl = document.querySelector("#trialscore span");
+  const tscore = selected_option == 1 ? trial.option1 : trial.option2;
+  tscoreEl.textContent = tscore.toString();
+  const feedbackEls = document.getElementsByClassName("feedback");
+  for (let i = 0; i < feedbackEls.length; i++) {
+    feedbackEls[i].style.visibility = "visible";
+  }
 }
 
 start();
