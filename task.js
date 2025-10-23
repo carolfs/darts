@@ -315,19 +315,19 @@ function updateFromCurrentLTrial() {
 
   let selected_option;
   const leftButton = document.querySelector(".playerleftinfo button");
-  leftButton.addEventListener("click", function () {
+  leftButton.onclick = function () {
     selected_option = trial.left_option < trial.right_option ? 1 : 2;
-    showLTrialResults(selected_option);
-  });
+    showLTrialResults(selected_option, "left");
+  };
   
   const rightButton = document.querySelector(".playerrightinfo button");
-  rightButton.addEventListener("click", function () {
+  rightButton.onclick = function () {
     selected_option = trial.left_option < trial.right_option ? 2 : 1;
-    showLTrialResults(selected_option);
-  });
+    showLTrialResults(selected_option, "right");
+  };
 }
 
-function showLTrialResults(selected_option) {
+function showLTrialResults(selected_option, selected_side) {
   const trial = SHUFFLED_LTRIALS[ltrial];
   const leftScoreEl = document.querySelector(".playerleftinfo .score");
   const leftScore = trial.left_option < trial.right_option ? trial.option1 : trial.option2;
@@ -342,10 +342,33 @@ function showLTrialResults(selected_option) {
   const tscoreEl = document.querySelector("#trialscore span");
   const tscore = selected_option == 1 ? trial.option1 : trial.option2;
   tscoreEl.textContent = tscore.toString();
-  const feedbackEls = document.getElementsByClassName("feedback");
+  const feedbackEls = document.querySelectorAll(".feedback:not(img)");
   for (let i = 0; i < feedbackEls.length; i++) {
     feedbackEls[i].style.visibility = "visible";
   }
+  const chosenimg = document.querySelector(`.player${selected_side}info img.feedback`);
+  chosenimg.style.visibility = "visible";
+  function toNextTrial() {
+    ltrial += 1;
+    roundnum[trial.context - 1] += 1;
+    if (ltrial < SHUFFLED_LTRIALS.length) {
+      for (let i = 0; i < choiceEls.length; i++) {
+        choiceEls[i].style.visibility = "visible";
+      }
+      for (let i = 0; i < feedbackEls.length; i++) {
+        feedbackEls[i].style.visibility = "hidden";
+      }
+      chosenimg.style.visibility = "hidden";
+      const contbutton = document.querySelector("button.nexttrial");
+      contbutton.style.visibility = "hidden";
+      updateFromCurrentLTrial();
+    }
+  }
+  setTimeout(function() {
+    const contbutton = document.querySelector("button.nexttrial");
+    contbutton.onclick = toNextTrial;
+    contbutton.style.visibility = "visible";
+  }, 2000);
 }
 
 start();
