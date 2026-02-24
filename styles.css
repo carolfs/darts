@@ -149,3 +149,6 @@ button.nexttrial {
   transform: translateX(-50%);
   visibility: hidden;
 }
+#ttrial, #ltrial {
+  display: none;
+}

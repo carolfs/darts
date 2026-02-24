@@ -1,3 +1,24 @@
+const imagesToPreload = [
+  "/assets/player1.png",
+  "/assets/player2.png",
+  "/assets/player3.png",
+  "/assets/player4.png",
+  "/assets/player5.png",
+  "/assets/player6.png",
+  "/assets/player7.png",
+  "/assets/player8.png",
+  "/assets/chosen.png",
+  "/assets/odclogo.png"
+];
+
+const preloadedImages = [];
+
+imagesToPreload.forEach(src => {
+  const img = new Image();
+  img.src = src;
+  preloadedImages.push(img);
+});
+
 const PLAYERS = [
   "Ronny Baxter",
   "Ewan Porter",
@@ -246,10 +267,18 @@ const TTRIALS = [
   {scenario:224,option1:7,option2:8,left_option:7,right_option:8},
 ];
 
-function start() {
+function startLtrials() {
   const screen = document.getElementById("ltrial");
-  updateFromCurrentLTrial();
+  updateFromCurrentLTrial(screen);
   screen.style.display = "block";
+}
+
+function startTtrials() {
+  const ltrial = document.getElementById("ltrial");
+  ltrial.style.display = "none";
+  const screen = document.getElementById("ttrial");
+  screen.style.display = "block";
+  updateFromCurrentTTrial(screen);
 }
 
 // from https://stackoverflow.com/questions/2450954/how-to-randomize-shuffle-a-javascript-array
@@ -279,7 +308,7 @@ const SHUFFLED_LTRIALS = shuffle(LTRIALS);
 var ltrial = 0;
 var roundnum = [1, 1, 1, 1];
 
-function updateFromCurrentLTrial() {
+function updateFromCurrentLTrial(screen) {
   const trial = SHUFFLED_LTRIALS[ltrial];
   const leftIdx = trial.left_option - 1;
   const rightIdx = trial.right_option - 1;
@@ -287,26 +316,20 @@ function updateFromCurrentLTrial() {
   const leftName = SHUFFLED_PLAYERS[leftIdx] ?? "";
   const rightName = SHUFFLED_PLAYERS[rightIdx] ?? "";
 
-  const leftEl = document.querySelector(".playerleftinfo .playername");
-  const rightEl = document.querySelector(".playerrightinfo .playername");
+  const leftEl = screen.querySelector(".playerleftinfo .playername");
+  const rightEl = screen.querySelector(".playerrightinfo .playername");
 
-  if (leftEl) leftEl.textContent = leftName;
-  if (rightEl) rightEl.textContent = rightName;
+  const leftImg = screen.querySelector(".playerleftinfo img.avatar");
+  const rightImg = screen.querySelector(".playerrightinfo img.avatar");
 
-  const leftImg = document.querySelector(".playerleftinfo img.avatar");
-  const rightImg = document.querySelector(".playerrightinfo img.avatar");
-
-  if (leftImg) leftImg.src = `assets/player${trial.left_option}.png`;
-  if (rightImg) rightImg.src = `assets/player${trial.right_option}.png`;
-
-  const roundNumEl = document.querySelector("span.roundnum");
+  const roundNumEl = screen.querySelector("span.roundnum");
   const rn = roundnum[trial.context - 1];
   roundNumEl.textContent = rn;
 
-  const roundLeagueEl = document.querySelector("span.roundleague");
+  const roundLeagueEl = screen.querySelector("span.roundleague");
   const leagueText = LEAGUES[trial.context - 1];
   roundLeagueEl.textContent = leagueText;
-  const playerLeagueEl = document.querySelectorAll(".playerleague");
+  const playerLeagueEl = screen.querySelectorAll(".playerleague");
   for (let i = 0; i < playerLeagueEl.length; i++) {
     const el = playerLeagueEl[i];
     el.className = `playerleague ${leagueText.toLowerCase()}league`;
@@ -314,39 +337,44 @@ function updateFromCurrentLTrial() {
   }
 
   let selected_option;
-  const leftButton = document.querySelector(".playerleftinfo button");
+  const leftButton = screen.querySelector(".playerleftinfo button");
   leftButton.onclick = function () {
     selected_option = trial.left_option < trial.right_option ? 1 : 2;
-    showLTrialResults(selected_option, "left");
+    showLTrialResults(screen, selected_option, "left");
   };
   
-  const rightButton = document.querySelector(".playerrightinfo button");
+  const rightButton = screen.querySelector(".playerrightinfo button");
   rightButton.onclick = function () {
     selected_option = trial.left_option < trial.right_option ? 2 : 1;
-    showLTrialResults(selected_option, "right");
+    showLTrialResults(screen, selected_option, "right");
   };
+  if (leftImg) leftImg.src = `assets/player${trial.left_option}.png`;
+  if (rightImg) rightImg.src = `assets/player${trial.right_option}.png`;
+  if (leftEl) leftEl.textContent = leftName;
+  if (rightEl) rightEl.textContent = rightName;
+
 }
 
-function showLTrialResults(selected_option, selected_side) {
+function showLTrialResults(screen, selected_option, selected_side) {
   const trial = SHUFFLED_LTRIALS[ltrial];
-  const leftScoreEl = document.querySelector(".playerleftinfo .score");
+  const leftScoreEl = screen.querySelector(".playerleftinfo .score");
   const leftScore = trial.left_option < trial.right_option ? trial.option1 : trial.option2;
   leftScoreEl.textContent = leftScore.toString();
-  const rightScoreEl = document.querySelector(".playerrightinfo .score");
+  const rightScoreEl = screen.querySelector(".playerrightinfo .score");
   const rightScore = trial.right_option < trial.left_option ? trial.option1 : trial.option2;
   rightScoreEl.textContent = rightScore.toString();
-  const choiceEls = document.getElementsByClassName("choice");
+  const choiceEls = screen.getElementsByClassName("choice");
   for (let i = 0; i < choiceEls.length; i++) {
     choiceEls[i].style.visibility = "hidden";
   }
-  const tscoreEl = document.querySelector("#trialscore span");
+  const tscoreEl = screen.querySelector("#trialscore span");
   const tscore = selected_option == 1 ? trial.option1 : trial.option2;
   tscoreEl.textContent = tscore.toString();
-  const feedbackEls = document.querySelectorAll(".feedback:not(img)");
+  const feedbackEls = screen.querySelectorAll(".feedback:not(img)");
   for (let i = 0; i < feedbackEls.length; i++) {
     feedbackEls[i].style.visibility = "visible";
   }
-  const chosenimg = document.querySelector(`.player${selected_side}info img.feedback`);
+  const chosenimg = screen.querySelector(`.player${selected_side}info img.feedback`);
   chosenimg.style.visibility = "visible";
   function toNextTrial() {
     ltrial += 1;
@@ -359,16 +387,94 @@ function showLTrialResults(selected_option, selected_side) {
         feedbackEls[i].style.visibility = "hidden";
       }
       chosenimg.style.visibility = "hidden";
-      const contbutton = document.querySelector("button.nexttrial");
+      const contbutton = screen.querySelector("button.nexttrial");
       contbutton.style.visibility = "hidden";
-      updateFromCurrentLTrial();
+      updateFromCurrentLTrial(screen);
     }
   }
   setTimeout(function() {
-    const contbutton = document.querySelector("button.nexttrial");
+    const contbutton = screen.querySelector("button.nexttrial");
     contbutton.onclick = toNextTrial;
     contbutton.style.visibility = "visible";
   }, 2000);
 }
 
-start();
+var ttrial = 0;
+
+function updateFromCurrentTTrial(screen) {
+  const trial = SHUFFLED_TTRIALS[ttrial];
+  const leftIdx = trial.left_option - 1;
+  const rightIdx = trial.right_option - 1;
+
+  const leftName = SHUFFLED_PLAYERS[leftIdx] ?? "";
+  const rightName = SHUFFLED_PLAYERS[rightIdx] ?? "";
+
+  const leftEl = screen.querySelector(".playerleftinfo .playername");
+  const rightEl = screen.querySelector(".playerrightinfo .playername");
+
+  const leftImg = screen.querySelector(".playerleftinfo img.avatar");
+  const rightImg = screen.querySelector(".playerrightinfo img.avatar");
+
+  const roundNumEl = screen.querySelector("span.roundnum");
+  
+  roundNumEl.textContent = ttrial + 1;
+
+  const playerLeagueEl = screen.querySelectorAll(".playerleague");
+  for (let i = 0; i < playerLeagueEl.length; i++) {
+    const el = playerLeagueEl[i];
+    const idx = Math.trunc((((i == 0) ? trial.left_option : trial.right_option) - 1) / 2);
+    const leagueText = LEAGUES[idx];
+    el.className = `playerleague ${leagueText.toLowerCase()}league`;
+    el.textContent = leagueText;
+  }
+
+  let selected_option;
+  const leftButton = screen.querySelector(".playerleftinfo button");
+  leftButton.onclick = function () {
+    selected_option = trial.left_option < trial.right_option ? 1 : 2;
+    showTTrialResults(screen, selected_option, "left");
+  };
+  
+  const rightButton = screen.querySelector(".playerrightinfo button");
+  rightButton.onclick = function () {
+    selected_option = trial.left_option < trial.right_option ? 2 : 1;
+    showTTrialResults(screen, selected_option, "right");
+  };
+  if (leftImg) leftImg.src = `assets/player${trial.left_option}.png`;
+  if (rightImg) rightImg.src = `assets/player${trial.right_option}.png`;
+  if (leftEl) leftEl.textContent = leftName;
+  if (rightEl) rightEl.textContent = rightName;
+
+}
+
+function showTTrialResults(screen, selected_option, selected_side) {
+  const trial = SHUFFLED_TTRIALS[ltrial];
+  const choiceEls = screen.getElementsByClassName("choice");
+  for (let i = 0; i < choiceEls.length; i++) {
+    choiceEls[i].style.visibility = "hidden";
+  }
+  const tscore = selected_option == 1 ? trial.option1 : trial.option2;
+  const feedbackEls = screen.querySelectorAll(".feedback:not(img)");
+  for (let i = 0; i < feedbackEls.length; i++) {
+    feedbackEls[i].style.visibility = "visible";
+  }
+  const chosenimg = screen.querySelector(`.player${selected_side}info img.feedback`);
+  chosenimg.style.visibility = "visible";
+  function toNextTrial() {
+    ttrial += 1;
+    roundnum[trial.context - 1] += 1;
+    if (ttrial < SHUFFLED_TTRIALS.length) {
+      for (let i = 0; i < choiceEls.length; i++) {
+        choiceEls[i].style.visibility = "visible";
+      }
+      for (let i = 0; i < feedbackEls.length; i++) {
+        feedbackEls[i].style.visibility = "hidden";
+      }
+      chosenimg.style.visibility = "hidden";
+      updateFromCurrentTTrial(screen);
+    }
+  }
+  setTimeout(toNextTrial, 2000);
+}
+
+startTtrials();
