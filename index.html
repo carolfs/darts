@@ -1,67 +1,302 @@
 <!doctype html>
 
 <html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Oakhaven Darts Championship</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
 
-  <title>Oakhaven Darts Championship</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-    rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles.css">
-</head>
+    <body>
+        <dialog id="alertmsg">
+            <div></div>
+            <form method="dialog">
+                <button>Close</button>
+            </form>
+        </dialog>
+        <div id="startpage">
+            <p>Thank you for participating in this experiment about how people make decisions. You’ll help with
+                our research and get a score depending on your performance. If you pay attention and do your
+                best, you’ll get a much higher score.</p>
+            <p>[Explain the payment.]</p>
+            <p><strong>IMPORTANT:</strong> To quit the experiment, press ESC. If you quit the experiment before it’s over, you won’t get paid, so please be careful.</p>
+            <p>[Whatever ethics checkboxes.]</p>
+            <p><button disabled="disabled">Wait&nbsp;…</button></p>
+        </div>
+        <div id="initinstructions" class="expscreen">
+            <h1>Instructions</h1>
+            <p>
+                Please watch the video below <em>to the end</em> to learn how to perform the
+                experiment.</p>
+            <p>You can move backwards or forwards by clicking or dragging the bar that shows your position in the video, or on touchscreen devices by dragging the same bar with your finger. If any errors occur while playing the video, click the “&#8635; Reload video” button on the bottom right corner.</p>
+            <video controls width="900">
+                <source
+                    src="assets/initial_instructions.mp4"
+                    type="video/mp4"
+                />
+                Your browser does not support the video tag.
+            </video>
+            <p id="gotoquiz"><span>Go to the quiz →</span></p>
+            <button class="reloadvid" onclick="reloadVideo(this)">&#8635; Reload video</button>
+        </div>
+        <div id="phase2instructions" class="expscreen">
+            <h1>Phase 2 Instructions</h1>
+            <p>
+                Please watch the video below <em>to the end</em> to learn how to perform the phase 2 of this
+                experiment.</p>
+            <p>You can move backwards or forwards by clicking or dragging the bar that shows your position in the video, or on touchscreen devices by dragging the same bar with your finger. If any errors occur while playing the video, click the “&#8635; Reload video” button on the bottom right corner.</p>
+            <video controls width="900">
+                <source
+                    src="assets/phase2_instructions.mp4"
+                    type="video/mp4"
+                />
+                Your browser does not support the video tag.
+            </video>
+            <p id="startphase2"><span>Start Phase 2 →</span></p>
+            <button class="reloadvid" onclick="reloadVideo(this)">&#8635; Reload video</button>
+        </div>
+        <div id="quiz" class="expscreen">
+            <div id="instrrewatch">
+                <h1>Rewatch Instructions</h1>
+                <div id="instrrewatch-content">
+                    <video controls width="900">
+                        <source
+                            src="assets/initial_instructions.mp4"
+                            type="video/mp4"
+                        />
+                        Your browser does not support the video tag.
+                    </video>
+                    <button class="reloadvid" onclick="reloadVideo(this)">&#8635; Reload video</button>
+                </div>
+                <button id="instrrewatch-close">Close</button>
+            </div>
+            <h1>Quiz</h1>
+            <p>You have <strong>two attempts</strong> to answer all the quiz questions below correctly. If you fail, you will be redirected to Prolific and asked to return the study.</p>
+            <p>If you don’t remember the answer to a question, please click on “Rewatch Intstructions” at the top right corner.</p>
+            <ol class="quiz-container">
+                <li id="qq01">
+                    How many leagues is the tournament divided into based on player skill levels?
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q2" value="A"> Two leagues</label></li>
+                        <li><label><input type="radio" name="q2" value="B"> Three leagues</label></li>
+                        <li class="correct"><label><input type="radio" name="q2" value="C"> Four leagues</label></li>
+                        <li><label><input type="radio" name="q2" value="D"> Five leagues</label></li>
+                    </ol>
+                </li>
 
-<body>
-  <div id="ltrial" class="expscreen">
-    <div class="logo"><img src="assets/odclogo.png" alt="Oakhaven Darts Championship"></div>
-    <div class="roundinfo">
-      <h1>Round <span class="roundnum">12</span> of 28 — <span class="roundleague">Novice</span> League</h1>
-      <h2 class="resultstitle feedback">Results</h2>
-      <div class="playerinfo playerleftinfo">
-        <img src="" alt="" class="avatar">
-        <div class="playername">Ronny Baxter</div>
-        <div class="playerleague noviceleague">Novice</div>
-        <div class="score feedback">45</div>
-        <img src="assets/chosen.png" alt="Chosen" class="feedback">
-        <button class="choice">Choose this player</button>
-      </div>
-      <div class="playerinfo playerrightinfo">
-        <img src="" alt="" class="avatar">
-        <div class="playername">Ewan Porter</div>
-        <div class="playerleague noviceleague">Novice</div>
-        <div class="score feedback">60</div>
-        <img src="assets/chosen.png" alt="Chosen" class="feedback">
-        <button class="choice">Choose this player</button>
-      </div>
-      <div id="trialscore" class="feedback">You scored <span>60</span> points in this round.</div>
-      <button class="nexttrial">Continue</button>
-    </div>
-  </div>
-  <div id="ttrial" class="expscreen">
-    <div class="logo"><img src="assets/odclogo.png" alt="Oakhaven Darts Championship"></div>
-    <div class="roundinfo">
-      <h1>Lightning match <span class="roundnum">12</span> of 112</h1>
-      <div class="playerinfo playerleftinfo">
-        <img src="" alt="" class="avatar">
-        <div class="playername">Ronny Baxter</div>
-        <div class="playerleague noviceleague">Novice</div>
-        <img src="assets/chosen.png" alt="Chosen" class="feedback">
-        <button class="choice">Choose this player</button>
-      </div>
-      <div class="playerinfo playerrightinfo">
-        <img src="" alt="" class="avatar">
-        <div class="playername">Ewan Porter</div>
-        <div class="playerleague noviceleague">Novice</div>
-        <img src="assets/chosen.png" alt="Chosen" class="feedback">
-        <button class="choice">Choose this player</button>
-      </div>
-    </div>
-  </div>
-  <script src="task.js"></script>
-</body>
+                <li id="qq02">
+                    Which league features very good players who compete in big regional games and hope to turn professional?
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q3" value="A"> The Novice League</label></li>
+                        <li><label><input type="radio" name="q3" value="B"> The Intermediate League</label></li>
+                        <li class="correct"><label><input type="radio" name="q3" value="C"> The Semi-Pro League</label></li>
+                        <li><label><input type="radio" name="q3" value="D"> The Professional League</label></li>
+                    </ol>
+                </li>
 
+                <li id="qq03">
+                    If you are watching a match and a round from the Professional League finishes, which league’s round are you most likely to see next?
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q4" value="A"> Only the Professional League until that match is finished.</label></li>
+                        <li><label><input type="radio" name="q4" value="B"> The Novice League, as the order always goes from lowest skill to highest.</label></li>
+                        <li><label><input type="radio" name="q4" value="C"> The lightning match round.</label></li>
+                        <li class="correct"><label><input type="radio" name="q4" value="D"> It is unpredictable; you might see a round from any of the four leagues next.</label></li>
+                    </ol>
+                </li>
+
+                <li id="qq04">
+                    Imagine a round where Player A scores 30 points and Player B scores 55 points. If you choose Player A, how many points will be added to your total for that round?
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q5" value="A"> 0 points, because you did not pick the winner.</label></li>
+                        <li class="correct"><label><input type="radio" name="q5" value="B"> 30 points.</label></li>
+                        <li><label><input type="radio" name="q5" value="C"> 55 points.</label></li>
+                        <li><label><input type="radio" name="q5" value="D"> 85 points (the sum of both players).</label></li>
+                    </ol>
+                </li>
+
+                <li id="qq05">
+                    Which of the following best describes the regular matches you will be watching in Phase I?
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q6" value="A"> One expert player competing against one novice player.</label></li>
+                        <li><label><input type="radio" name="q6" value="B"> Four players — one from each league — competing in a single round.</label></li>
+                        <li><label><input type="radio" name="q6" value="C"> A single player trying to hit a specific score in 3 darts.</label></li>
+                        <li class="correct"><label><input type="radio" name="q6" value="D"> Two players from the same skill league competing over 28 rounds.</label></li>
+                    </ol>
+                </li>
+
+                <li id="qq06">
+                    In this experiment, your ability to focus will be key to maximise your earnings. To monitor your attention, please select the Semi-Pro option from the list below.
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q7" value="A"> Novice</label></li>
+                        <li><label><input type="radio" name="q7" value="B"> Intermediate</label></li>
+                        <li class="correct"><label><input type="radio" name="q7" value="C"> Semi-Pro</label></li>
+                        <li><label><input type="radio" name="q7" value="D"> Professional</label></li>
+                    </ol>
+                </li>
+
+                <li id="qq07">
+                    Why is it in your best interest to predict the higher-scoring player in every round?
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q8" value="A"> You only receive payment if your chosen player wins the entire 28-round match.</label></li>
+                        <li><label><input type="radio" name="q8" value="B"> The town of Oakhaven only pays out bonuses for Professional League matches.</label></li>
+                        <li><label><input type="radio" name="q8" value="C"> You only earn points if your chosen player wins the round.</label></li>
+                        <li class="correct"><label><input type="radio" name="q8" value="D"> You earn the same score as the player you choose in each round, and your total score is converted into money at the end.</label></li>
+                    </ol>
+                </li>
+
+                <li id="qq08">
+                    Which of these match-ups is possible during a regular match in the Oakhaven tournament?
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q9" value="A"> A Novice player competing against a Semi-Pro player.</label></li>
+                        <li class="correct"><label><input type="radio" name="q9" value="B"> Two Intermediate players competing against each other.</label></li>
+                        <li><label><input type="radio" name="q9" value="C"> One Professional player competing against the tournament organizers.</label></li>
+                        <li><label><input type="radio" name="q9" value="D"> Four players (one from each league) all playing against each other at once.</label></li>
+                    </ol>
+                </li>
+
+                <li id="qq09">
+                    In the instructions, the town hall was mentioned as the venue. To show you are reading carefully, please select the option that contains the word “Darts” from the list.
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q10" value="A"> Oakhaven</label></li>
+                        <li><label><input type="radio" name="q10" value="B"> Gardening</label></li>
+                        <li class="correct"><label><input type="radio" name="q10" value="C"> Darts Championship</label></li>
+                        <li><label><input type="radio" name="q10" value="D"> Reading</label></li>
+                    </ol>
+                </li>
+
+                <li id="qq10">
+                    Why does the viewing screen switch between different leagues instead of following one match from start to finish?
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q11" value="A"> Because the Town Hall only has one dartboard available.</label></li>
+                        <li class="correct"><label><input type="radio" name="q11" value="B"> To allow the audience to follow all four leagues without missing any action.</label></li>
+                        <li><label><input type="radio" name="q11" value="C"> To make this study more difficult for the participants.</label></li>
+                        <li><label><input type="radio" name="q11" value="D"> Because lightning matches must be played between every regular round.</label></li>
+                    </ol>
+                </li>
+
+                <li id="qq11">
+                    In a specific round, Player A scores 50 points and Player B scores 95 points. If you choose Player A, how many points will be added to your final total?
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q13" value="A"> 0 points, because you did not pick the higher scorer.</label></li>
+                        <li class="correct"><label><input type="radio" name="q13" value="B"> 50 points.</label></li>
+                        <li><label><input type="radio" name="q13" value="C"> 95 points.</label></li>
+                        <li><label><input type="radio" name="q13" value="D"> 145 points.</label></li>
+                    </ol>
+                </li>
+
+                <li id="last-quiz">
+                    What is your specific task when reviewing the schedule for the upcoming lightning matches?
+                    <ol class="options-list">
+                        <li><label><input type="radio" name="q14" value="A"> To predict the exact point difference for each matchup</label></li>
+                        <li class="correct"><label><input type="radio" name="q14" value="B"> To choose one player from each pairing to support</label></li>
+                        <li><label><input type="radio" name="q14" value="C"> To log the exact duration of each round</label></li>
+                        <li><label><input type="radio" name="q14" value="D"> To pick the league that will perform the best overall</label></li>
+                    </ol>
+                </li>
+            </ol>
+            <button id="quiz-submit">Submit</button>
+        </div>
+        <div id="ltrial" class="expscreen">
+            <div class="logo">
+                <img
+                    src="assets/odclogo.png"
+                    alt="Oakhaven Darts Championship"
+                />
+            </div>
+            <div class="roundinfo">
+                <h1>
+                    Round <span class="roundnum">12</span> of 28 —
+                    <span class="roundleague">Novice</span> League
+                </h1>
+                <h2 class="resultstitle feedback">Results</h2>
+                <div class="playerinfo playerleftinfo">
+                    <img src="" alt="" class="avatar" />
+                    <img
+                        src="assets/chosen.png"
+                        alt="Chosen"
+                        class="feedback"
+                    />
+                    <div class="playername">Ronny Baxter</div>
+                    <div class="playerleague noviceleague">Novice</div>
+                    <div class="score feedback">45</div>
+                    <button class="choice">Choose this player</button>
+                </div>
+                <div class="playerinfo playerrightinfo">
+                    <img src="" alt="" class="avatar" />
+                    <img
+                        src="assets/chosen.png"
+                        alt="Chosen"
+                        class="feedback"
+                    />
+                    <div class="playername">Ewan Porter</div>
+                    <div class="playerleague noviceleague">Novice</div>
+                    <div class="score feedback">60</div>
+                    <button class="choice">Choose this player</button>
+                </div>
+                <div id="trialscore" class="feedback">
+                    You scored <span>60</span> points in this round.
+                </div>
+                <button class="nexttrial">Continue</button>
+            </div>
+        </div>
+        <div id="ttrial" class="expscreen">
+            <div class="logo">
+                <img
+                    src="assets/odclogo.png"
+                    alt="Oakhaven Darts Championship"
+                />
+            </div>
+            <div class="roundinfo">
+                <h1>Lightning match <span class="roundnum">12</span> of 112</h1>
+                <div class="playerinfo playerleftinfo">
+                    <img src="" alt="" class="avatar" />
+                    <img
+                        src="assets/chosen.png"
+                        alt="Chosen"
+                        class="feedback"
+                    />
+                    <div class="playername">Ronny Baxter</div>
+                    <div class="playerleague noviceleague">Novice</div>
+                    <button class="choice">Choose this player</button>
+                </div>
+                <div class="playerinfo playerrightinfo">
+                    <img src="" alt="" class="avatar" />
+                    <img
+                        src="assets/chosen.png"
+                        alt="Chosen"
+                        class="feedback"
+                    />
+                    <div class="playername">Ewan Porter</div>
+                    <div class="playerleague noviceleague">Novice</div>
+                    <button class="choice">Choose this player</button>
+                </div>
+            </div>
+        </div>
+        <div id="results" class="expscreen">
+            <h1>The Oakhaven Darts Championship is Over</h1>
+            <p>Thank you for completing our experiment! We hope you enjoyed it.</p>
+            <h2>Your score</h2>
+            <table class="game-scores-table">
+                <tr><td>Tournament matches</td><td><span id="lscore"></span></td>
+                <tr><td>Lightning matches</td><td><span id="tscore"></span></td>
+            </table>
+            <p>You will receive £X for your participation and a bonus of £X for your performance.</p>
+            <div><button>Return to Prolific</button></div>
+        </div>
+        <script src="task.js"></script>
+    </body>
 </html>
