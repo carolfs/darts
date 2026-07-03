@@ -307,6 +307,9 @@ button#instrrewatch-close {
     float: right;
     background-color: white;
 }
+#instrrewatch:hover {
+    border: 1px #000 solid;
+}
 
 #instrrewatch.watching {
     width: 1280px;
