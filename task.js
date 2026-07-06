@@ -1126,15 +1126,10 @@ function updateFromCurrentLTrial(screen) {
   const rn = roundnum[trial.context - 1];
   roundNumEl.textContent = rn;
 
-  const roundLeagueEl = screen.querySelector("span.roundleague");
-  const leagueText = LEAGUES[trial.context - 1];
-  roundLeagueEl.textContent = leagueText;
-  const playerLeagueEl = screen.querySelectorAll(".playerleague");
-  for (let i = 0; i < playerLeagueEl.length; i++) {
-    const el = playerLeagueEl[i];
-    el.className = `playerleague ${leagueText.toLowerCase()}league`;
-    el.textContent = leagueText;
-  }
+  const leftSurname = leftName.split(" ")[1];
+  const rightSurname = rightName.split(" ")[1];
+  const matchtitleEl = screen.querySelector("span.matchtitle");
+  matchtitleEl.textContent = leftIdx < rightIdx ? `${leftSurname} × ${rightSurname}` : `${rightSurname} × ${leftSurname}`;
 
   let selected_option;
   const leftButton = screen.querySelector(".playerleftinfo button");
@@ -1226,17 +1221,6 @@ function updateFromCurrentTTrial(screen) {
   const roundNumEl = screen.querySelector("span.roundnum");
 
   roundNumEl.textContent = ttrial + 1;
-
-  const playerLeagueEl = screen.querySelectorAll(".playerleague");
-  for (let i = 0; i < playerLeagueEl.length; i++) {
-    const el = playerLeagueEl[i];
-    const idx = Math.trunc(
-      ((i == 0 ? trial.left_option : trial.right_option) - 1) / 2,
-    );
-    const leagueText = LEAGUES[idx];
-    el.className = `playerleague ${leagueText.toLowerCase()}league`;
-    el.textContent = leagueText;
-  }
 
   let selected_option;
   const leftButton = screen.querySelector(".playerleftinfo button");

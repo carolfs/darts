@@ -87,6 +87,7 @@ body {
     padding: 2px 5px;
     font-weight: bold;
     text-transform: uppercase;
+    visibility: hidden;
 }
 .playerinfo button {
     background-color: #0055b0;
@@ -100,18 +101,6 @@ body {
 .playerinfo button:hover {
     background-color: #326ac8;
     color: #fff;
-}
-.noviceleague {
-    background-color: #4da6ff;
-}
-.intermediateleague {
-    background-color: #3cb371;
-}
-.semi-proleague {
-    background-color: #ffa500;
-}
-.professionalleague {
-    background-color: #b22222;
 }
 .choice {
     visibility: visible;
