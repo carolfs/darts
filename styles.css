@@ -297,18 +297,13 @@ button#instrrewatch-close {
 }
 
 #instrrewatch {
-    border: 1px #ccc solid;
-    border-radius: 8px;
     position: sticky;
     top: 20px;
     right: 20px;
     width: 200px;
-    cursor: pointer;
     float: right;
-    background-color: white;
-}
-#instrrewatch:hover {
-    border: 1px #000 solid;
+    padding: 0;
+    margin: 0;
 }
 
 #instrrewatch.watching {
@@ -324,6 +319,23 @@ button#instrrewatch-close {
 #instrrewatch h1 {
     font-size: 22px;
     font-weight: bold;
+    border: 1px #ccc solid;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: white;
+    padding: 30px;
+    margin: 0;
+}
+
+#instrrewatch h1:hover {
+    border: 1px #000 solid;
+}
+
+#instrrewatch.watching h1 {
+    border: none;
+    padding: 0;
+    margin: 30px;
+    cursor: auto;
 }
 
 .rightanswer {
