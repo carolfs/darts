@@ -1,3 +1,13 @@
+// To save the results
+var results = "time,event,response,score\n";
+
+function addResults(evnt, response, score) {
+  let text = `${Date.now()},${evnt},${response},${score}\n`;
+  console.log(text);
+  results = results.concat(text);
+}
+
+
 const imagesToPreload = [
   "/assets/player1.png",
   "/assets/player2.png",
@@ -1110,6 +1120,7 @@ var tttscore = 0;
 
 function updateFromCurrentLTrial(screen) {
   const trial = SHUFFLED_LTRIALS[ltrial];
+  addResults(`show_trial_${trial.scenario}`, "", 0);
   const leftIdx = trial.left_option - 1;
   const rightIdx = trial.right_option - 1;
 
@@ -1170,6 +1181,7 @@ function showLTrialResults(screen, selected_option, selected_side) {
   }
   const tscoreEl = screen.querySelector("#trialscore span");
   const tscore = selected_option == 1 ? trial.option1 : trial.option2;
+  addResults(`show_trial_results_${trial.scenario}`, selected_option, tscore);
   lttscore += tscore;
   tscoreEl.textContent = tscore.toString();
   const feedbackEls = screen.querySelectorAll(".feedback:not(img)");
@@ -1211,6 +1223,7 @@ var ttrial = 110;
 
 function updateFromCurrentTTrial(screen) {
   const trial = SHUFFLED_TTRIALS[ttrial];
+  addResults(`show_trial_${trial.scenario}`, "", 0);
   const leftIdx = trial.left_option - 1;
   const rightIdx = trial.right_option - 1;
 
@@ -1263,6 +1276,7 @@ function showTTrialResults(screen, selected_option, selected_side) {
     choiceEls[i].style.visibility = "hidden";
   }
   const tscore = selected_option == 1 ? trial.option1 : trial.option2;
+  addResults(`show_trial_results_${trial.scenario}`, selected_option, tscore);
   tttscore += OPTIONEV[selected_option - 1];
   const feedbackEls = screen.querySelectorAll(".feedback:not(img)");
   for (let i = 0; i < feedbackEls.length; i++) {
@@ -1296,10 +1310,6 @@ function showTTrialResults(screen, selected_option, selected_side) {
 function setupInitInstructions() {
   const quizbutton = document.getElementById("gotoquiz");
   const initDiv = document.getElementById("initinstructions");
-  quizbutton.onclick = function() {
-    initDiv.style.display = "none";
-    startQuiz();
-  }
 
   initDiv.style.display = "block";
 
@@ -1309,15 +1319,17 @@ function setupInitInstructions() {
   video.addEventListener("ended", () => {
     quizbutton.style.display = "block";
   });
+  quizbutton.onclick = function() {
+    initDiv.style.display = "none";
+    video.pause();
+    startQuiz();
+  }
+  addResults("init_instructions", "", 0);
 }
 
 function setupPhase2Instructions() {
   const button = document.getElementById("startphase2");
   const div = document.getElementById("phase2instructions");
-  button.onclick = function() {
-    div.style.display = "none";
-    startTtrials();
-  }
 
   div.style.display = "block";
 
@@ -1327,6 +1339,12 @@ function setupPhase2Instructions() {
   video.addEventListener("ended", () => {
     button.style.display = "block";
   });
+  button.onclick = function() {
+    div.style.display = "none";
+    video.pause();
+    startTtrials();
+  }
+  addResults("phase2_instructions", "", 0);
 }
 
 function startQuiz() {
@@ -1336,6 +1354,7 @@ function startQuiz() {
   const rwcontent = document.getElementById("instrrewatch-content");
   const closebt = document.getElementById("instrrewatch-close");
   const submitbt = document.getElementById("quiz-submit");
+  const video = quiz.querySelector("video");
   const watch = function() {
     rwcontent.style.display = "block";
     closebt.style.display = "block";
@@ -1345,6 +1364,7 @@ function startQuiz() {
   }
   rewatchbt.onclick = watch;
   closebt.onclick = function() {
+    video.pause();
     rwcontent.style.display = "none";
     closebt.style.display = "none";
     rewatch.classList.remove("watching");
@@ -1354,6 +1374,7 @@ function startQuiz() {
   submitbt.onclick = checkquiz;
 
   quiz.style.display = "block";
+  addResults("start_quiz", "", 0);
 }
 
 // Track the number of attempts the user has made
@@ -1367,6 +1388,7 @@ function checkquiz() {
   let isBotDetected = false;
   botQuestionRadios.forEach(radio => {
     if (radio.checked) {
+      addResults("bot_detected", "", 0);
       botdetected();
       return;
     }
@@ -1385,6 +1407,7 @@ function checkquiz() {
   });
 
   if (!allAnswered) {
+    addResults("blank_quiz", "", 0);
     showAlert("<p>Please complete the entire quiz before submitting.</p>");
     return;
   }
@@ -1399,6 +1422,7 @@ function checkquiz() {
     // The radio is inside a <label> which is inside an <li>.
     // We check if that specific parent <li> has the class "correct".
     const isCorrect = checkedRadio.closest('li').classList.contains('correct');
+    addResults(`check_quiz_${q.id}`, checkedRadio.closest('label').innerText, Number(isCorrect));
 
     if (!isCorrect) {
       allCorrect = false;
@@ -1416,6 +1440,7 @@ function checkquiz() {
 
   // Check if two or more attention checks are wrong
   if (numfailedAC >= 2) {
+    addResults(`failed_attention_checks`, "", 0);
     failedAttentionChecks();
     return;
   }
@@ -1449,6 +1474,7 @@ function checkquiz() {
 
   } else {
     // 4. Second attempt failed
+    addResults(`failed_comprehension_checks`, "", 0);
     failedComprehensionChecks();
   }
 }
@@ -1480,6 +1506,8 @@ function showResults() {
   button.onclick = function() {
     document.exitFullscreen();
   }
+  addResults(`results_lscore`, "", lscore);
+  addResults(`results_tscore`, "", tscore);
 }
 
 function reloadVideo(triggerElement) {
@@ -1507,6 +1535,7 @@ function reloadVideo(triggerElement) {
     videoEl.removeEventListener('loadedmetadata', onLoaded);
     videoEl.currentTime = currentTime;
   }, { once: true });
+  addResults(`video_reloaded`, "", 0);
 }
 
 var fsElStack = [];
@@ -1535,6 +1564,7 @@ function controlExp() {
 }
 
 function abort() {
+  addResults(`aborted`, "", 0);
   window.alert("Aborted: participant will be redirected to Prolific.");
 }
 
