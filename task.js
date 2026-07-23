@@ -1570,10 +1570,17 @@ function abort() {
 
 window.onload = function() {
   let start_button = document.querySelector("#startpage button");
-  start_button.innerHTML = "START";
+  start_button.innerHTML = "I agree to take part in this study";
   start_button.removeAttribute("disabled");
   start_button.onclick = function() {
-    document.documentElement.requestFullscreen();
+    // Check ethics checkboxes
+    const allChecked = [...document.querySelectorAll('#ethicscbxs input[type="checkbox"]')]
+    .every(cb => cb.checked);
+    if (allChecked)
+      document.documentElement.requestFullscreen();
+    else {
+      showAlert("Please tick all of the checkboxes to confirm your agreement.");
+    }
   }
   document.onfullscreenchange = controlExp;
 
