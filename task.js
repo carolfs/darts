@@ -42,6 +42,17 @@ const PLAYERS = [
   "Freddie Fox",
 ];
 
+const PLAYER_IMGS = [
+  "/assets/player1.png",
+  "/assets/player2.png",
+  "/assets/player3.png",
+  "/assets/player4.png",
+  "/assets/player5.png",
+  "/assets/player6.png",
+  "/assets/player7.png",
+  "/assets/player8.png",
+];
+
 const LEAGUES = ["Novice", "Intermediate", "Semi-Pro", "Professional"];
 
 const LTRIALS = [
@@ -1109,15 +1120,19 @@ function shuffle(arr) {
 
 // Return shuffled versions
 const SHUFFLED_PLAYERS = shuffle(PLAYERS);
+const SHUFFLED_PLAYER_IMGS = shuffle(PLAYER_IMGS);
 const SHUFFLED_TTRIALS = shuffle(TTRIALS);
 const SHUFFLED_LTRIALS = shuffle(LTRIALS);
 
-// var ltrial = 0;
-// var roundnum = [1, 1, 1, 1];
 var ltrial = 0;
+var ttrial = 0;
 var roundnum = [1, 1, 1, 1];
 var lttscore = 0;
 var tttscore = 0;
+
+function playerImg(playernum) {
+  return SHUFFLED_PLAYER_IMGS[playernum - 1];
+}
 
 function updateFromCurrentLTrial(screen) {
   const trial = SHUFFLED_LTRIALS[ltrial];
@@ -1160,8 +1175,8 @@ function updateFromCurrentLTrial(screen) {
     selected_option = trial.left_option < trial.right_option ? 2 : 1;
     showLTrialResults(screen, selected_option, "right");
   };
-  if (leftImg) leftImg.src = `assets/player${trial.left_option}.png`;
-  if (rightImg) rightImg.src = `assets/player${trial.right_option}.png`;
+  if (leftImg) leftImg.src = playerImg(trial.left_option);
+  if (rightImg) rightImg.src = playerImg(trial.right_option);
   if (leftEl) leftEl.textContent = leftName;
   if (rightEl) rightEl.textContent = rightName;
 }
@@ -1220,8 +1235,6 @@ function showLTrialResults(screen, selected_option, selected_side) {
   }, 2000);
 }
 
-var ttrial = 0;
-
 function updateFromCurrentTTrial(screen) {
   const trial = SHUFFLED_TTRIALS[ttrial];
   addResults(`show_trial_${trial.scenario}`, "", 0);
@@ -1264,8 +1277,8 @@ function updateFromCurrentTTrial(screen) {
     selected_option = trial.right_option;
     showTTrialResults(screen, selected_option, "right");
   };
-  if (leftImg) leftImg.src = `assets/player${trial.left_option}.png`;
-  if (rightImg) rightImg.src = `assets/player${trial.right_option}.png`;
+  if (leftImg) leftImg.src = playerImg(trial.left_option);
+  if (rightImg) rightImg.src = playerImg(trial.right_option);
   if (leftEl) leftEl.textContent = leftName;
   if (rightEl) rightEl.textContent = rightName;
 }
@@ -1569,7 +1582,7 @@ function abort() {
   window.alert("Aborted: participant will be redirected to Prolific.");
 }
 
-window.onload = function() {
+function fullStart() {
   let start_button = document.querySelector("#startpage button");
   start_button.innerHTML = "I agree to take part in this study";
   start_button.removeAttribute("disabled");
@@ -1582,13 +1595,17 @@ window.onload = function() {
     else {
       showAlert("Please tick all of the checkboxes to confirm your agreement.");
     }
-    // document.documentElement.requestFullscreen();
   }
   document.onfullscreenchange = controlExp;
-
-  // const startpage = document.getElementById("startpage");
-  // startpage.style.display = "none";
-  // // startQuiz();
-  // setupInitInstructions();
 }
 
+function quickTest() {
+  ltrial = 102;
+  ttrial = 102;
+  const startpage = document.getElementById("startpage");
+  startpage.style.display = "none";
+  startLtrials();
+}
+
+window.onload = fullStart;
+// window.onload = quickTest;
