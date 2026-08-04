@@ -1255,13 +1255,13 @@ function updateFromCurrentTTrial(screen) {
   let selected_option;
   const leftButton = screen.querySelector(".playerleftinfo button");
   leftButton.onclick = function () {
-    selected_option = trial.left_option < trial.right_option ? 1 : 2;
+    selected_option = trial.left_option;
     showTTrialResults(screen, selected_option, "left");
   };
 
   const rightButton = screen.querySelector(".playerrightinfo button");
   rightButton.onclick = function () {
-    selected_option = trial.left_option < trial.right_option ? 2 : 1;
+    selected_option = trial.right_option;
     showTTrialResults(screen, selected_option, "right");
   };
   if (leftImg) leftImg.src = `assets/player${trial.left_option}.png`;
@@ -1276,9 +1276,9 @@ function showTTrialResults(screen, selected_option, selected_side) {
   for (let i = 0; i < choiceEls.length; i++) {
     choiceEls[i].style.visibility = "hidden";
   }
-  const tscore = selected_option == 1 ? trial.option1 : trial.option2;
+  const tscore = OPTIONEV[selected_option - 1];
   addResults(`show_trial_results_${trial.scenario}`, selected_option, tscore);
-  tttscore += OPTIONEV[selected_option - 1];
+  tttscore += tscore;
   const feedbackEls = screen.querySelectorAll(".feedback:not(img)");
   for (let i = 0; i < feedbackEls.length; i++) {
     feedbackEls[i].style.visibility = "visible";
@@ -1551,8 +1551,8 @@ function controlExp() {
       startpage.style.display = "none";
       // Disable right click
       document.addEventListener("contextmenu", event => event.preventDefault());
-      setupInitInstructions();
-      // startLtrials();
+      // setupInitInstructions();
+      startTtrials();
     }
     // Else video is fullscreen
   }
@@ -1574,14 +1574,15 @@ window.onload = function() {
   start_button.innerHTML = "I agree to take part in this study";
   start_button.removeAttribute("disabled");
   start_button.onclick = function() {
-    // Check ethics checkboxes
-    const allChecked = [...document.querySelectorAll('#ethicscbxs input[type="checkbox"]')]
-    .every(cb => cb.checked);
-    if (allChecked)
-      document.documentElement.requestFullscreen();
-    else {
-      showAlert("Please tick all of the checkboxes to confirm your agreement.");
-    }
+    // // Check ethics checkboxes
+    // const allChecked = [...document.querySelectorAll('#ethicscbxs input[type="checkbox"]')]
+    // .every(cb => cb.checked);
+    // if (allChecked)
+    //   document.documentElement.requestFullscreen();
+    // else {
+    //   showAlert("Please tick all of the checkboxes to confirm your agreement.");
+    // }
+    document.documentElement.requestFullscreen();
   }
   document.onfullscreenchange = controlExp;
 
