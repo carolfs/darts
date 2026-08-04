@@ -1,8 +1,9 @@
 // To save the results
 var results = "time,event,response,score\n";
 
+const startTime = Date.now();
 function addResults(evnt, response, score) {
-  let text = `${Date.now()},${evnt},${response},${score}\n`;
+  let text = `${Date.now() - startTime},${evnt},${response},${score}\n`;
   console.log(text);
   results = results.concat(text);
 }
@@ -1113,7 +1114,7 @@ const SHUFFLED_LTRIALS = shuffle(LTRIALS);
 
 // var ltrial = 0;
 // var roundnum = [1, 1, 1, 1];
-var ltrial = 110;
+var ltrial = 0;
 var roundnum = [1, 1, 1, 1];
 var lttscore = 0;
 var tttscore = 0;
@@ -1219,7 +1220,7 @@ function showLTrialResults(screen, selected_option, selected_side) {
   }, 2000);
 }
 
-var ttrial = 110;
+var ttrial = 0;
 
 function updateFromCurrentTTrial(screen) {
   const trial = SHUFFLED_TTRIALS[ttrial];
