@@ -1507,8 +1507,8 @@ function showResults() {
   button.onclick = function() {
     document.exitFullscreen();
   }
-  addResults(`results_lscore`, "", lscore);
-  addResults(`results_tscore`, "", tscore);
+  addResults(`results_lscore`, "", lttscore);
+  addResults(`results_tscore`, "", tttscore);
 }
 
 function reloadVideo(triggerElement) {
@@ -1551,8 +1551,8 @@ function controlExp() {
       startpage.style.display = "none";
       // Disable right click
       document.addEventListener("contextmenu", event => event.preventDefault());
-      // setupInitInstructions();
-      startTtrials();
+      setupInitInstructions();
+      // startTtrials();
     }
     // Else video is fullscreen
   }
@@ -1574,15 +1574,15 @@ window.onload = function() {
   start_button.innerHTML = "I agree to take part in this study";
   start_button.removeAttribute("disabled");
   start_button.onclick = function() {
-    // // Check ethics checkboxes
-    // const allChecked = [...document.querySelectorAll('#ethicscbxs input[type="checkbox"]')]
-    // .every(cb => cb.checked);
-    // if (allChecked)
-    //   document.documentElement.requestFullscreen();
-    // else {
-    //   showAlert("Please tick all of the checkboxes to confirm your agreement.");
-    // }
-    document.documentElement.requestFullscreen();
+    // Check ethics checkboxes
+    const allChecked = [...document.querySelectorAll('#ethicscbxs input[type="checkbox"]')]
+    .every(cb => cb.checked);
+    if (allChecked)
+      document.documentElement.requestFullscreen();
+    else {
+      showAlert("Please tick all of the checkboxes to confirm your agreement.");
+    }
+    // document.documentElement.requestFullscreen();
   }
   document.onfullscreenchange = controlExp;
 
