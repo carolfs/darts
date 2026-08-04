@@ -1,8 +1,9 @@
 // To save the results
 var results = "time,event,response,score\n";
 
+const startTime = Date.now();
 function addResults(evnt, response, score) {
-  let text = `${Date.now()},${evnt},${response},${score}\n`;
+  let text = `${Date.now() - startTime},${evnt},${response},${score}\n`;
   console.log(text);
   results = results.concat(text);
 }
@@ -1113,7 +1114,7 @@ const SHUFFLED_LTRIALS = shuffle(LTRIALS);
 
 // var ltrial = 0;
 // var roundnum = [1, 1, 1, 1];
-var ltrial = 110;
+var ltrial = 0;
 var roundnum = [1, 1, 1, 1];
 var lttscore = 0;
 var tttscore = 0;
@@ -1214,7 +1215,7 @@ function showLTrialResults(screen, selected_option, selected_side) {
   }, 2000);
 }
 
-var ttrial = 110;
+var ttrial = 0;
 
 function updateFromCurrentTTrial(screen) {
   const trial = SHUFFLED_TTRIALS[ttrial];
@@ -1238,13 +1239,13 @@ function updateFromCurrentTTrial(screen) {
   let selected_option;
   const leftButton = screen.querySelector(".playerleftinfo button");
   leftButton.onclick = function () {
-    selected_option = trial.left_option < trial.right_option ? 1 : 2;
+    selected_option = trial.left_option;
     showTTrialResults(screen, selected_option, "left");
   };
 
   const rightButton = screen.querySelector(".playerrightinfo button");
   rightButton.onclick = function () {
-    selected_option = trial.left_option < trial.right_option ? 2 : 1;
+    selected_option = trial.right_option;
     showTTrialResults(screen, selected_option, "right");
   };
   if (leftImg) leftImg.src = `assets/player${trial.left_option}.png`;
@@ -1259,9 +1260,9 @@ function showTTrialResults(screen, selected_option, selected_side) {
   for (let i = 0; i < choiceEls.length; i++) {
     choiceEls[i].style.visibility = "hidden";
   }
-  const tscore = selected_option == 1 ? trial.option1 : trial.option2;
+  const tscore = OPTIONEV[selected_option - 1];
   addResults(`show_trial_results_${trial.scenario}`, selected_option, tscore);
-  tttscore += OPTIONEV[selected_option - 1];
+  tttscore += tscore;
   const feedbackEls = screen.querySelectorAll(".feedback:not(img)");
   for (let i = 0; i < feedbackEls.length; i++) {
     feedbackEls[i].style.visibility = "visible";
@@ -1490,8 +1491,8 @@ function showResults() {
   button.onclick = function() {
     document.exitFullscreen();
   }
-  addResults(`results_lscore`, "", lscore);
-  addResults(`results_tscore`, "", tscore);
+  addResults(`results_lscore`, "", lttscore);
+  addResults(`results_tscore`, "", tttscore);
 }
 
 function reloadVideo(triggerElement) {
@@ -1535,7 +1536,7 @@ function controlExp() {
       // Disable right click
       document.addEventListener("contextmenu", event => event.preventDefault());
       setupInitInstructions();
-      // startLtrials();
+      // startTtrials();
     }
     // Else video is fullscreen
   }
@@ -1554,10 +1555,18 @@ function abort() {
 
 window.onload = function() {
   let start_button = document.querySelector("#startpage button");
-  start_button.innerHTML = "START";
+  start_button.innerHTML = "I agree to take part in this study";
   start_button.removeAttribute("disabled");
   start_button.onclick = function() {
-    document.documentElement.requestFullscreen();
+    // Check ethics checkboxes
+    const allChecked = [...document.querySelectorAll('#ethicscbxs input[type="checkbox"]')]
+    .every(cb => cb.checked);
+    if (allChecked)
+      document.documentElement.requestFullscreen();
+    else {
+      showAlert("Please tick all of the checkboxes to confirm your agreement.");
+    }
+    // document.documentElement.requestFullscreen();
   }
   document.onfullscreenchange = controlExp;
 

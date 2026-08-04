@@ -9,7 +9,10 @@ body {
     margin: 30px auto;
     padding: 250px 0 30px 0;
     font-size: 22px;
-    background: #fff url("/assets/odclogo.png") no-repeat top 40px left 40px / 1200px 136px;
+    background:
+    url("/assets/uzh.png") no-repeat left 0px top 0px / 500px 225px,
+    url("/assets/surrey.png") no-repeat right 40px top 40px / auto 150px,
+    #fff;
 }
 #startpage > *:first-child {
     margin-top: 0;
@@ -449,4 +452,11 @@ margin-bottom: 1.5rem;
     .game-scores-table td {
         padding: 0.7rem 0.85rem;
     }
+}
+p#dontagree {
+    text-align: center;
+    font-size: 80%;
+}
+ul#ethicscbxs li {
+    list-style: none;
 }
