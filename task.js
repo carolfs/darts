@@ -27,11 +27,12 @@ async function saveData(bonus) {
       saveDataOk();
     }
     else {
-      saveDataError();
+      addResults("save_fail", filename, 0);
+      saveDataError(bonus);
     }
   } catch {
     addResults("save_fail", filename, 0);
-    saveDataError();
+    saveDataError(bonus);
   }
 }
 
@@ -1581,6 +1582,12 @@ function showResults() {
 }
 
 function saveDataOk() {
+  const erEl = document.getElementById("savedataerror");
+  if (erEl.style.display == "block") {
+    // There was a previous error
+    erEl.style.display == "none";
+    showAlert("Your results were saved successfully!");
+  }
   const okEl = document.getElementById("savedataok");
   okEl.style.display = "block";
   if (document.fullscreenElement)
@@ -1671,23 +1678,30 @@ async function importX25519PublicKey(publicKeyPem) {
   );
 }
 
-async function saveDataError() {
+async function saveDataError(bonus) {
   const erEl = document.getElementById("savedataerror");
-  erEl.style.display = "block";
-  const resultsPre = document.querySelector("pre");
-  try {
-    const publicKey = await importX25519PublicKey(publicKeyPem);
-    const encresults = await encryptText(results, publicKey);
-    resultsPre.textContent = btoa(JSON.stringify(encresults));
-  }
-  catch (error) {
-    resultsPre.textContent = results;
-    window.console.log(error);
-  }
-  document.getElementById("copytext").onclick = async function() {
-    navigator.clipboard.writeText(resultsPre.textContent)
-    .then(() => window.alert("Your results were copied to your clipboard."))
-    .catch(err => window.alert("Your results could not be copied to your clipboard. Please select and copied them manually."));
+  if (erEl.style.display == "block")
+    showAlert("Error: Your results could not be saved!"); // Already set up
+  else {
+    erEl.style.display = "block";
+    const resultsPre = document.querySelector("pre");
+    try {
+      const publicKey = await importX25519PublicKey(publicKeyPem);
+      const encresults = await encryptText(results, publicKey);
+      resultsPre.textContent = btoa(JSON.stringify(encresults));
+    }
+    catch (error) {
+      resultsPre.textContent = results;
+      window.console.log(error);
+    }
+    document.getElementById("copytext").onclick = async function() {
+      navigator.clipboard.writeText(resultsPre.textContent)
+      .then(() => showAlert("Your results were copied to your clipboard."))
+      .catch(err => showAlert("Your results could not be copied to your clipboard. Please select and copied them manually."));
+    }
+    document.getElementById("sendresults").onclick = async function() {
+      saveData(bonus);
+    }
   }
 }
 
@@ -1802,5 +1816,5 @@ function quickTest() {
   // }
 }
 
-// window.onload = fullStart;
-window.onload = quickTest;
+window.onload = fullStart;
+// window.onload = quickTest;
