@@ -8,6 +8,16 @@ function addResults(evnt, response, score) {
   results = results.concat(text);
 }
 
+// Payment settings
+
+const MAXSCORE = 25722;
+const MINSCORE = 20037;
+const MAXBONUS = 2.5;
+const BONUSRATE = MAXBONUS / (MAXSCORE - MINSCORE);
+
+
+// End of payment
+
 
 const imagesToPreload = [
   "/assets/player1.png",
@@ -1505,13 +1515,21 @@ function failedAttentionChecks() {
   window.alert("Failed attention checks >:(");
 }
 
+function formatMoney(value) {
+  return Number(value).toFixed(2);
+}
+
 function showResults() {
+  const ttscore = lttscore + tttscore;
+  const bonus = formatMoney((ttscore - MINSCORE)*BONUSRATE);
   const div = document.getElementById("results");
   div.style.display = "block";
-  const lscore = document.getElementById("lscore");
-  const tscore = document.getElementById("tscore");
-  lscore.innerHTML = lttscore.toString();
-  tscore.innerHTML = tttscore.toString();
+  const lscoreEl = document.getElementById("lscore");
+  const tscoreEl = document.getElementById("tscore");
+  const bonusEl = document.getElementById("bonus");
+  lscoreEl.innerHTML = lttscore.toString();
+  tscoreEl.innerHTML = tttscore.toString();
+  bonusEl.innerHTML = bonus;
   const button = document.querySelector("#results button");
   document.onfullscreenchange = function() {
     document.exitPointerLock();
@@ -1522,6 +1540,7 @@ function showResults() {
   }
   addResults(`results_lscore`, "", lttscore);
   addResults(`results_tscore`, "", tttscore);
+  addResults(`results_bonus`, "", bonus);
 }
 
 function reloadVideo(triggerElement) {
