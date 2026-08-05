@@ -37,7 +37,7 @@
             <p>In addition, you can earn up to an extra <strong>£2.50</strong> bonus, depending on your performance during the task. The better your performance, the higher your potential bonus, up to the maximum bonus amount.</p>
             <p>Your total payment will therefore be between <strong>£4.50 and £7.</strong></p>
             <h2>Full-Screen Mode and Participation Requirements</h2>
-            <p><strong>IMPORTANT:</strong> When you click “I agree to take part in this study”, your browser will switch to full-screen mode. To quit the experiment, press ESC. If you quit the experiment before it is over, you will not be paid. Please be careful and do not press ESC unless you want to withdraw from this study.</p>
+            <p><strong>IMPORTANT:</strong> When you click “I agree to take part in this study”, your browser will switch to full-screen mode. To quit the experiment, press ESC. If you quit the experiment or reload this page before the experiment is over, you will not be paid, so please be careful.</p>
             <p>To maximise your chances of earning the highest possible bonus, it is important to pay close attention throughout the study. Before you begin, please take a moment to minimise distractions by silencing your phone, disabling notifications (e.g. email, messaging apps, and social media alerts), and moving to a quiet environment where you can focus on the task. Thank you for helping us collect high-quality data.</p>
             <h2>Consent Form</h2>
             <ul id="ethicscbxs">
@@ -299,7 +299,7 @@
                 </div>
             </div>
         </div>
-        <div id="results" class="expscreen">
+        <div id="results">
             <h1>The Oakhaven Darts Championship is Over</h1>
             <p>Thank you for completing our experiment! We hope you enjoyed it.</p>
             <h2>Your score</h2>
@@ -308,7 +308,24 @@
                 <tr><td>Lightning matches</td><td><span id="tscore"></span></td>
             </table>
             <p>You will receive £4.50 for your participation and a bonus of £<span id="bonus"></span> for your performance.</p>
-            <div><button>Return to Prolific</button></div>
+            <div id="savedataok"><button>Return to Prolific</button></div>
+            <div id="savedataerror">
+                <h2>⚠️ Error: Your results could not be saved</h2>
+                <p>Unfortunately, it looks like your results could not be saved. This can sometimes happen if your internet connection is interrupted.</p>
+                <p>Please try the following steps:</p>
+                <ol>
+                    <li>Press ESC to exit fullscreen mode.</li>
+                    <li>Check whether your internet connection is working properly.</li>
+                    <li>If your connection was lost, reconnect to the internet.</li>
+                    <li>Click the “Send results” button below to try submitting your data again.</li>
+                </ol>
+                <p><button id="sendresults">Send results</button></p>
+                <h3>If sending your results still does not work</h3>
+                <p>Please copy the results shown below and send them to the research team through the Prolific chat system. This will allow us to recover your data and ensure that your participation can be processed correctly.</p>
+                <div id="copytext">📋 Copy the text below</div>
+                <pre></pre>
+                <p>We apologise for the inconvenience and greatly appreciate your help. Thank you again for your participation!</p>
+            </div>
         </div>
         <script src="task.js"></script>
     </body>

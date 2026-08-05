@@ -8,6 +8,46 @@ function addResults(evnt, response, score) {
   results = results.concat(text);
 }
 
+const storeScriptURL = "/store.php";
+const code = "Prolific ID"; // TODO
+
+async function saveData(bonus) {
+  const time = new Date().getTime();
+  const filename = `sub_${code}_${time}_${bonus.replace(".", "-")}.csv`;
+
+  try {
+    const response = await fetch(storeScriptURL, {
+      method: "POST",
+      body: JSON.stringify({ filename: filename, filedata: results }),
+                                  headers: {
+                                    "Content-type": "application/json",
+                                  },
+    });
+    if (response.ok) {
+      saveDataOk();
+    }
+    else {
+      saveDataError();
+    }
+  } catch {
+    addResults("save_fail", filename, 0);
+    saveDataError();
+  }
+}
+
+async function saveStart() {
+  const time = new Date().getTime();
+  const filename = `sub_${code}_${time}_start`;
+
+  await fetch(storeScriptURL, {
+      method: "POST",
+      body: JSON.stringify({ filename: filename, filedata: "" }),
+                                 headers: {
+                                   "Content-type": "application/json",
+                                 },
+  });
+}
+
 // Payment settings
 
 const MAXSCORE = 25722;
@@ -1531,16 +1571,124 @@ function showResults() {
   tscoreEl.innerHTML = tttscore.toString();
   bonusEl.innerHTML = bonus;
   const button = document.querySelector("#results button");
-  document.onfullscreenchange = function() {
-    document.exitPointerLock();
-    window.alert("Redirect participant to Prolific.");
-  }
-  button.onclick = function() {
-    document.exitFullscreen();
-  }
   addResults(`results_lscore`, "", lttscore);
   addResults(`results_tscore`, "", tttscore);
   addResults(`results_bonus`, "", bonus);
+  document.onfullscreenchange = function() {
+    document.exitPointerLock();
+  }
+  saveData(bonus);
+}
+
+function saveDataOk() {
+  const okEl = document.getElementById("savedataok");
+  okEl.style.display = "block";
+  if (document.fullscreenElement)
+    document.exitFullscreen();
+}
+
+const publicKeyPem = `
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VuAyEA30GDBYJ1isArEI9k1pU/DtCI3wX/eqwKXT69SuDclBY=
+-----END PUBLIC KEY-----
+`;
+
+async function encryptText(text, recipientPublicKey) {
+  // Generate ephemeral X25519 key pair
+  const ephemeral = await crypto.subtle.generateKey(
+    { name: "X25519" },
+    true,
+    ["deriveBits"]
+  );
+
+  // Derive shared secret
+  const sharedSecret = await crypto.subtle.deriveBits(
+    {
+      name: "X25519",
+      public: recipientPublicKey
+    },
+    ephemeral.privateKey,
+    256
+  );
+
+  // Derive AES key
+  const aesKey = await crypto.subtle.importKey(
+    "raw",
+    sharedSecret,
+    { name: "AES-GCM" },
+    false,
+    ["encrypt"]
+  );
+
+  // Encrypt
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+
+  const ciphertext = await crypto.subtle.encrypt(
+    {
+      name: "AES-GCM",
+      iv
+    },
+    aesKey,
+    new TextEncoder().encode(text)
+  );
+
+  // Export ephemeral public key
+  const ephemeralPub = await crypto.subtle.exportKey(
+    "raw",
+    ephemeral.publicKey
+  );
+
+  return {
+    ephemeralPublicKey: btoa(
+      String.fromCharCode(...new Uint8Array(ephemeralPub))
+    ),
+    iv: btoa(
+      String.fromCharCode(...iv)
+    ),
+    ciphertext: btoa(
+      String.fromCharCode(...new Uint8Array(ciphertext))
+    )
+  };
+}
+
+async function importX25519PublicKey(publicKeyPem) {
+  const pem = publicKeyPem
+  .replace(/-----BEGIN PUBLIC KEY-----/g, "")
+  .replace(/-----END PUBLIC KEY-----/g, "")
+  .replace(/\s+/g, "");
+
+  const der = Uint8Array.from(
+    atob(pem),
+                              c => c.charCodeAt(0)
+  );
+
+  return crypto.subtle.importKey(
+    "spki",
+    der.buffer,
+    { name: "X25519" },
+    true,
+    []
+  );
+}
+
+async function saveDataError() {
+  const erEl = document.getElementById("savedataerror");
+  erEl.style.display = "block";
+  const resultsPre = document.querySelector("pre");
+  try {
+    const publicKey = await importX25519PublicKey(publicKeyPem);
+    const encresults = await encryptText(results, publicKey);
+    resultsPre.textContent = btoa(JSON.stringify(encresults));
+  }
+  catch (error) {
+    resultsPre.textContent = results;
+    window.console.log(error);
+  }
+  document.getElementById("copytext").onclick = async function() {
+    navigator.clipboard.writeText(resultsPre.textContent)
+    .then(() => window.alert("Your results were copied to your clipboard."))
+    .catch(err => window.alert("Your results could not be copied to your clipboard. Please select and copied them manually."));
+  }
 }
 
 function reloadVideo(triggerElement) {
@@ -1579,12 +1727,12 @@ function controlExp() {
     fsElStack.push(fsEl);
     if (fsEl === document.documentElement || fsEl === document.body) {
       // Task started
+      saveStart();
       const startpage = document.getElementById("startpage");
       startpage.style.display = "none";
       // Disable right click
       document.addEventListener("contextmenu", event => event.preventDefault());
       setupInitInstructions();
-      // startTtrials();
     }
     // Else video is fullscreen
   }
@@ -1619,12 +1767,40 @@ function fullStart() {
 }
 
 function quickTest() {
-  ltrial = 102;
-  ttrial = 102;
+  ltrial = 110;
+  ttrial = 110;
+  lttscore = 12282;
+  tttscore = 13440;
+
   const startpage = document.getElementById("startpage");
   startpage.style.display = "none";
-  startLtrials();
+  showResults();
+  // let start_button = document.querySelector("#startpage button");
+  // start_button.innerHTML = "I agree to take part in this study";
+  // start_button.removeAttribute("disabled");
+  // start_button.onclick = function() {
+  //   document.documentElement.requestFullscreen();
+  // }
+  // document.onfullscreenchange = function() {
+  //   const fsEl = document.fullscreenElement;
+  //   if (fsEl) { // Becoming fullscreen
+  //     fsElStack.push(fsEl);
+  //     if (fsEl === document.documentElement || fsEl === document.body) {
+  //       // Task started
+  //       const startpage = document.getElementById("startpage");
+  //       startpage.style.display = "none";
+  //       showResults();
+  //     }
+  //     // Else video is fullscreen
+  //   }
+  //   else {
+  //     const lastFsEl = fsElStack.pop();
+  //     if (lastFsEl === document.documentElement || lastFsEl === document.body) {
+  //       abort();
+  //     }
+  //   }
+  // }
 }
 
-window.onload = fullStart;
-// window.onload = quickTest;
+// window.onload = fullStart;
+window.onload = quickTest;
