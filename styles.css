@@ -10,8 +10,8 @@ body {
     padding: 250px 0 30px 0;
     font-size: 22px;
     background:
-    url("/assets/uzh.png") no-repeat left 0px top 0px / 500px 225px,
-    url("/assets/surrey.png") no-repeat right 40px top 40px / auto 150px,
+    url("./assets/uzh.png") no-repeat left 0px top 0px / 500px 225px,
+    url("./assets/surrey.png") no-repeat right 40px top 40px / auto 150px,
     #fff;
 }
 #startpage > *:first-child {
@@ -388,7 +388,7 @@ margin-bottom: 1.5rem;
     color: #000;
     margin: 30px auto;
     padding: 45px 0 30px 0;
-    background: #fff url("/assets/championshiplogo.png") no-repeat top 30px right 30px / 295px 200px;
+    background: #fff url("./assets/championshiplogo.png") no-repeat top 30px right 30px / 295px 200px;
 }
 
 #results h2 {

@@ -61,17 +61,17 @@ const BONUSRATE = MAXBONUS / (MAXSCORE - MINSCORE);
 
 
 const imagesToPreload = [
-  "/assets/player1.png",
-  "/assets/player2.png",
-  "/assets/player3.png",
-  "/assets/player4.png",
-  "/assets/player5.png",
-  "/assets/player6.png",
-  "/assets/player7.png",
-  "/assets/player8.png",
-  "/assets/chosen.png",
-  "/assets/odclogo.png",
-  "/assets/championshiplogo.png",
+  "./assets/player1.png",
+  "./assets/player2.png",
+  "./assets/player3.png",
+  "./assets/player4.png",
+  "./assets/player5.png",
+  "./assets/player6.png",
+  "./assets/player7.png",
+  "./assets/player8.png",
+  "./assets/chosen.png",
+  "./assets/odclogo.png",
+  "./assets/championshiplogo.png",
 ];
 
 const preloadedImages = [];
@@ -94,14 +94,14 @@ const PLAYERS = [
 ];
 
 const PLAYER_IMGS = [
-  "/assets/player1.png",
-  "/assets/player2.png",
-  "/assets/player3.png",
-  "/assets/player4.png",
-  "/assets/player5.png",
-  "/assets/player6.png",
-  "/assets/player7.png",
-  "/assets/player8.png",
+  "./assets/player1.png",
+  "./assets/player2.png",
+  "./assets/player3.png",
+  "./assets/player4.png",
+  "./assets/player5.png",
+  "./assets/player6.png",
+  "./assets/player7.png",
+  "./assets/player8.png",
 ];
 
 const LEAGUES = ["Novice", "Intermediate", "Semi-Pro", "Professional"];
