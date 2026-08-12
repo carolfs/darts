@@ -2,6 +2,12 @@ body {
     font-family: "Open Sans", sans-serif;
     background-color: #fdf3d8;
 }
+@media print {
+    a,
+    a:visited {
+        display: none;
+    }
+}
 #startpage {
     width: 1280px;
     background-color: #fff;
