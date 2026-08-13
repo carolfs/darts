@@ -1783,38 +1783,38 @@ function fullStart() {
 function quickTest() {
   ltrial = 110;
   ttrial = 110;
-  lttscore = 12282;
-  tttscore = 13440;
+  // lttscore = 12282;
+  // tttscore = 13440;
 
-  const startpage = document.getElementById("startpage");
-  startpage.style.display = "none";
-  showResults();
-  // let start_button = document.querySelector("#startpage button");
-  // start_button.innerHTML = "I agree to take part in this study";
-  // start_button.removeAttribute("disabled");
-  // start_button.onclick = function() {
-  //   document.documentElement.requestFullscreen();
-  // }
-  // document.onfullscreenchange = function() {
-  //   const fsEl = document.fullscreenElement;
-  //   if (fsEl) { // Becoming fullscreen
-  //     fsElStack.push(fsEl);
-  //     if (fsEl === document.documentElement || fsEl === document.body) {
-  //       // Task started
-  //       const startpage = document.getElementById("startpage");
-  //       startpage.style.display = "none";
-  //       showResults();
-  //     }
-  //     // Else video is fullscreen
-  //   }
-  //   else {
-  //     const lastFsEl = fsElStack.pop();
-  //     if (lastFsEl === document.documentElement || lastFsEl === document.body) {
-  //       abort();
-  //     }
-  //   }
-  // }
+  // const startpage = document.getElementById("startpage");
+  // startpage.style.display = "none";
+  // showResults();
+  let start_button = document.querySelector("#startpage button");
+  start_button.innerHTML = "I agree to take part in this study";
+  start_button.removeAttribute("disabled");
+  start_button.onclick = function() {
+    document.documentElement.requestFullscreen();
+  }
+  document.onfullscreenchange = function() {
+    const fsEl = document.fullscreenElement;
+    if (fsEl) { // Becoming fullscreen
+      fsElStack.push(fsEl);
+      if (fsEl === document.documentElement || fsEl === document.body) {
+        // Task started
+        const startpage = document.getElementById("startpage");
+        startpage.style.display = "none";
+        showResults();
+      }
+      // Else video is fullscreen
+    }
+    else {
+      const lastFsEl = fsElStack.pop();
+      if (lastFsEl === document.documentElement || lastFsEl === document.body) {
+        abort();
+      }
+    }
+  }
 }
 
-window.onload = fullStart;
-// window.onload = quickTest;
+// window.onload = fullStart;
+window.onload = quickTest;
