@@ -9,7 +9,7 @@ function addResults(evnt, response, score) {
 }
 
 const storeScriptURL = "/store.php";
-const code = "Prolific ID"; // TODO
+const code = "ProlificID"; // TODO
 
 async function saveData(bonus) {
   const time = new Date().getTime();
