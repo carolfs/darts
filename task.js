@@ -9,11 +9,21 @@ function addResults(evnt, response, score) {
 }
 
 const storeScriptURL = "/store.php";
-const code = "ProlificID"; // TODO
+const code = new URLSearchParams(window.location.search).get("PROLIFIC_PID");
+
+function getstrtime() {
+  const ts = new Date().getTime();
+  const d = new Date(ts);
+  return d.getFullYear() + "-" +
+    String(d.getMonth() + 1).padStart(2, "0") + "-" +
+    String(d.getDate()).padStart(2, "0") + "-" +
+    String(d.getHours()).padStart(2, "0") + "-" +
+    String(d.getMinutes()).padStart(2, "0") + "-" +
+    String(d.getSeconds()).padStart(2, "0");
+}
 
 async function saveData(bonus) {
-  const time = new Date().getTime();
-  const filename = `sub_${code}_${time}_${bonus.replace(".", "-")}.csv`;
+  const filename = `sub_${code}_${getstrtime()}_${bonus.replace(".", "-")}.csv`;
 
   try {
     const response = await fetch(storeScriptURL, {
@@ -37,15 +47,17 @@ async function saveData(bonus) {
 }
 
 async function saveStart() {
-  const time = new Date().getTime();
-  const filename = `sub_${code}_${time}_start.csv`;
+  const filename = `sub_${code}_${getstrtime()}_start.csv`;
 
   await fetch(storeScriptURL, {
-      method: "POST",
-      body: JSON.stringify({ filename: filename, filedata: "" }),
-                                 headers: {
-                                   "Content-type": "application/json",
-                                 },
+    method: "POST",
+    body: JSON.stringify({
+      filename: filename,
+      filedata: ""
+    }),
+    headers: {
+      "Content-Type": "application/json"
+    }
   });
 }
 
@@ -1785,10 +1797,10 @@ function quickTest() {
   ttrial = 110;
   // lttscore = 12282;
   // tttscore = 13440;
-
-  // const startpage = document.getElementById("startpage");
-  // startpage.style.display = "none";
-  // showResults();
+/*
+  const startpage = document.getElementById("startpage");
+  startpage.style.display = "none";
+  showResults();*/
   let start_button = document.querySelector("#startpage button");
   start_button.innerHTML = "I agree to take part in this study";
   start_button.removeAttribute("disabled");
@@ -1803,7 +1815,7 @@ function quickTest() {
         // Task started
         const startpage = document.getElementById("startpage");
         startpage.style.display = "none";
-        showResults();
+        setupInitInstructions();
       }
       // Else video is fullscreen
     }
