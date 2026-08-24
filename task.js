@@ -1487,7 +1487,7 @@ function checkquiz() {
     // The radio is inside a <label> which is inside an <li>.
     // We check if that specific parent <li> has the class "correct".
     const isCorrect = checkedRadio.closest('li').classList.contains('correct');
-    addResults(`check_quiz_${q.id}`, checkedRadio.closest('label').innerText, Number(isCorrect));
+    addResults(`check_quiz_${q.id}`, `"${checkedRadio.closest('label').innerText}"`, Number(isCorrect));
 
     if (!isCorrect) {
       allCorrect = false;
