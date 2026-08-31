@@ -10,6 +10,8 @@ function addResults(evnt, response, score) {
 
 const storeScriptURL = "/store.php";
 const code = new URLSearchParams(window.location.search).get("PROLIFIC_PID");
+const PROLIFIC_CODE = "C11I11PK";
+const PROLIFIC_REDIRECT_URL = "https://app.prolific.com/submissions/complete?cc="
 
 function getstrtime() {
   const ts = new Date().getTime();
@@ -1497,8 +1499,8 @@ function checkquiz() {
     const checkedRadio = q.querySelector('input[type="radio"]:checked');
 
     // The radio is inside a <label> which is inside an <li>.
-    // We check if that specific parent <li> has the class "correct".
-    const isCorrect = checkedRadio.closest('li').classList.contains('correct');
+    // We check if that specific parent <li> has the class "opt-hexp38" (correct).
+    const isCorrect = checkedRadio.closest('li').classList.contains('opt-hexp38');
     addResults(`check_quiz_${q.id}`, `"${checkedRadio.closest('label').innerText}"`, Number(isCorrect));
 
     if (!isCorrect) {
@@ -1528,7 +1530,7 @@ function checkquiz() {
     // Process visual feedback for the first attempt mistakes
     questions.forEach(q => {
       const checkedRadio = q.querySelector('input[type="radio"]:checked');
-      const isCorrect = checkedRadio.closest('li').classList.contains('correct');
+      const isCorrect = checkedRadio.closest('li').classList.contains('opt-hexp38');
 
       if (isCorrect) {
         q.classList.remove('wronganswer');
@@ -1557,15 +1559,24 @@ function checkquiz() {
 }
 
 function botdetected() {
-  window.alert("Bot detected!");
+  addResults(`botdetected`, "", 0);
+  saveData("0");
+  window.alert("You have failed our validation checks and will be redirected to Prolific.");
+  window.location.href = PROLIFIC_REDIRECT_URL + "C6BUDT2K";
 }
 
 function failedComprehensionChecks() {
-  window.alert("Failed comprehension checks :(");
+  addResults(`failedComprehensionChecks`, "", 0);
+  saveData("0");
+  window.alert("You have failed the comprehension quiz and will be redirected to Prolific.");
+  window.location.href = PROLIFIC_REDIRECT_URL + "C1GETB7Z";
 }
 
 function failedAttentionChecks() {
-  window.alert("Failed attention checks >:(");
+  addResults(`failedAttentionChecks`, "", 0);
+  saveData("0");
+  window.alert("You have failed the attention checks and will be redirected to Prolific.");
+  window.location.href = PROLIFIC_REDIRECT_URL + "C15OWEMO";
 }
 
 function formatMoney(value) {
@@ -1772,7 +1783,9 @@ function controlExp() {
 
 function abort() {
   addResults(`aborted`, "", 0);
-  window.alert("Aborted: participant will be redirected to Prolific.");
+  saveData("0");
+  window.alert("You have aborted the study and will be redirected to Prolific.");
+  window.location.href = PROLIFIC_REDIRECT_URL + "C102OWGE";
 }
 
 function fullStart() {
@@ -1815,7 +1828,9 @@ function quickTest() {
         // Task started
         const startpage = document.getElementById("startpage");
         startpage.style.display = "none";
-        setupInitInstructions();
+        // setupInitInstructions();
+        // startLtrials();
+        startQuiz();
       }
       // Else video is fullscreen
     }
