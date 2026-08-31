@@ -1189,6 +1189,10 @@ const SHUFFLED_PLAYER_IMGS = shuffle(PLAYER_IMGS);
 const SHUFFLED_TTRIALS = shuffle(TTRIALS);
 const SHUFFLED_LTRIALS = shuffle(LTRIALS);
 
+// Log the player names and images
+addResults("player_mapping", `"${SHUFFLED_PLAYERS.join("|")}"`, 0);
+addResults("image_mapping",  `"${SHUFFLED_PLAYER_IMGS.join("|")}"`, 0);
+
 var ltrial = 0;
 var ttrial = 0;
 var roundnum = [1, 1, 1, 1];
@@ -1468,10 +1472,13 @@ function checkquiz() {
   botQuestionRadios.forEach(radio => {
     if (radio.checked) {
       addResults("bot_detected", "", 0);
-      botdetected();
-      return;
+      isBotDetected = true;
     }
   });
+  if (isBotDetected) {
+    botdetected();
+    return;
+  }
 
   // Select all questions excluding the bot detection question
   const questions = document.querySelectorAll('.quiz-container > li:not(#last-quiz)');
@@ -1833,10 +1840,10 @@ function quickTest() {
         // Task started
         const startpage = document.getElementById("startpage");
         startpage.style.display = "none";
-        // setupInitInstructions();
+        setupInitInstructions();
         // startLtrials();
         // startQuiz();
-        showResults();
+        // showResults();
       }
       // Else video is fullscreen
     }
@@ -1850,4 +1857,4 @@ function quickTest() {
 }
 
 window.onload = fullStart;
-// window.onload = quickTest;
+//window.onload = quickTest;
