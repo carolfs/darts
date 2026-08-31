@@ -1615,6 +1615,11 @@ function saveDataOk() {
   okEl.style.display = "block";
   if (document.fullscreenElement)
     document.exitFullscreen();
+  // Return to Prolific
+  const bt = document.querySelector("#savedataok button");
+  bt.onclick = function() {
+    window.location.href = PROLIFIC_REDIRECT_URL + PROLIFIC_CODE;
+  }
 }
 
 const publicKeyPem = `
@@ -1808,8 +1813,8 @@ function fullStart() {
 function quickTest() {
   ltrial = 110;
   ttrial = 110;
-  // lttscore = 12282;
-  // tttscore = 13440;
+  lttscore = 12282;
+  tttscore = 13440;
 /*
   const startpage = document.getElementById("startpage");
   startpage.style.display = "none";
@@ -1830,7 +1835,8 @@ function quickTest() {
         startpage.style.display = "none";
         // setupInitInstructions();
         // startLtrials();
-        startQuiz();
+        // startQuiz();
+        showResults();
       }
       // Else video is fullscreen
     }
