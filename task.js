@@ -55,7 +55,7 @@ async function saveStart() {
     method: "POST",
     body: JSON.stringify({
       filename: filename,
-      filedata: ""
+      filedata: `${code} started`
     }),
     headers: {
       "Content-Type": "application/json"
@@ -1849,5 +1849,5 @@ function quickTest() {
   }
 }
 
-// window.onload = fullStart;
-window.onload = quickTest;
+window.onload = fullStart;
+// window.onload = quickTest;
