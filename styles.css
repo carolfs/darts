@@ -2,6 +2,12 @@ body {
     font-family: "Open Sans", sans-serif;
     background-color: #fdf3d8;
 }
+@media print {
+    a,
+    a:visited {
+        display: none;
+    }
+}
 #startpage {
     width: 1280px;
     background-color: #fff;
@@ -10,8 +16,8 @@ body {
     padding: 250px 0 30px 0;
     font-size: 22px;
     background:
-    url("/assets/uzh.png") no-repeat left 0px top 0px / 500px 225px,
-    url("/assets/surrey.png") no-repeat right 40px top 40px / auto 150px,
+    url("./assets/uzh.png") no-repeat left 0px top 0px / 500px 225px,
+    url("./assets/surrey.png") no-repeat right 40px top 40px / auto 150px,
     #fff;
 }
 #startpage > *:first-child {
@@ -370,16 +376,22 @@ margin-bottom: 1.5rem;
 }
 
 #results {
+    display: none;
     font-size: 22px;
-    background: #fff url("/assets/championshiplogo.png") no-repeat top 30px right 30px / 295px 200px;
-}
-
-#results div {
-    text-align: center;
+    width: 1280px;
+    background-color: #fff;
+    color: #000;
+    margin: 30px auto;
+    padding: 45px 0 30px 0;
+    background: #fff url("./assets/championshiplogo.png") no-repeat top 30px right 30px / 295px 200px;
 }
 
 #results h2 {
     text-transform: uppercase;
+}
+
+#results h1 {
+    font-size: 40px;
 }
 
 /* Add this class to your table: <table class="game-scores-table"> */
@@ -459,4 +471,49 @@ p#dontagree {
 }
 ul#ethicscbxs li {
     list-style: none;
+}
+
+#savedataok, #savedataerror {
+    display: none;
+}
+
+#savedataok {
+    text-align: center;
+}
+
+#savedataerror {
+    background-color: #ffe0e0;
+    border: #c00 solid 2px;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+#savedataerror h2 {
+    color: #600;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#savedataerror button {
+    margin: auto;
+    display: block;
+}
+
+pre {
+    border: 1px solid #000;
+    padding: 15px;
+    background-color: #fff;
+    color: #000;
+    overflow: scroll;
+    font-size: 10px;
+}
+
+#copytext {
+    color: #666;
+    cursor: pointer;
+}
+
+#copytext:hover {
+    color: #000;
+    cursor: pointer;
 }

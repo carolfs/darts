@@ -8,19 +8,84 @@ function addResults(evnt, response, score) {
   results = results.concat(text);
 }
 
+const storeScriptURL = "/store.php";
+const code = new URLSearchParams(window.location.search).get("PROLIFIC_PID");
+const PROLIFIC_CODE = "C11I11PK";
+const PROLIFIC_REDIRECT_URL = "https://app.prolific.com/submissions/complete?cc="
+
+function getstrtime() {
+  const ts = new Date().getTime();
+  const d = new Date(ts);
+  return d.getFullYear() + "-" +
+    String(d.getMonth() + 1).padStart(2, "0") + "-" +
+    String(d.getDate()).padStart(2, "0") + "-" +
+    String(d.getHours()).padStart(2, "0") + "-" +
+    String(d.getMinutes()).padStart(2, "0") + "-" +
+    String(d.getSeconds()).padStart(2, "0");
+}
+
+async function saveData(bonus) {
+  const filename = `sub_${code}_${getstrtime()}_${bonus.replace(".", "-")}.csv`;
+
+  try {
+    const response = await fetch(storeScriptURL, {
+      method: "POST",
+      body: JSON.stringify({ filename: filename, filedata: results }),
+                                  headers: {
+                                    "Content-type": "application/json",
+                                  },
+    });
+    if (response.ok) {
+      saveDataOk();
+    }
+    else {
+      addResults("save_fail", filename, 0);
+      saveDataError(bonus);
+    }
+  } catch {
+    addResults("save_fail", filename, 0);
+    saveDataError(bonus);
+  }
+}
+
+async function saveStart() {
+  const filename = `sub_${code}_${getstrtime()}_start.csv`;
+
+  await fetch(storeScriptURL, {
+    method: "POST",
+    body: JSON.stringify({
+      filename: filename,
+      filedata: `${code} started`
+    }),
+    headers: {
+      "Content-Type": "application/json"
+    }
+  });
+}
+
+// Payment settings
+
+const MAXSCORE = 25722;
+const MINSCORE = 20037;
+const MAXBONUS = 2.5;
+const BONUSRATE = MAXBONUS / (MAXSCORE - MINSCORE);
+
+
+// End of payment
+
 
 const imagesToPreload = [
-  "/assets/player1.png",
-  "/assets/player2.png",
-  "/assets/player3.png",
-  "/assets/player4.png",
-  "/assets/player5.png",
-  "/assets/player6.png",
-  "/assets/player7.png",
-  "/assets/player8.png",
-  "/assets/chosen.png",
-  "/assets/odclogo.png",
-  "/assets/championshiplogo.png",
+  "./assets/player1.png",
+  "./assets/player2.png",
+  "./assets/player3.png",
+  "./assets/player4.png",
+  "./assets/player5.png",
+  "./assets/player6.png",
+  "./assets/player7.png",
+  "./assets/player8.png",
+  "./assets/chosen.png",
+  "./assets/odclogo.png",
+  "./assets/championshiplogo.png",
 ];
 
 const preloadedImages = [];
@@ -40,6 +105,17 @@ const PLAYERS = [
   "Sid Jones",
   "Alfie Richards",
   "Freddie Fox",
+];
+
+const PLAYER_IMGS = [
+  "./assets/player1.png",
+  "./assets/player2.png",
+  "./assets/player3.png",
+  "./assets/player4.png",
+  "./assets/player5.png",
+  "./assets/player6.png",
+  "./assets/player7.png",
+  "./assets/player8.png",
 ];
 
 const LEAGUES = ["Novice", "Intermediate", "Semi-Pro", "Professional"];
@@ -1109,15 +1185,23 @@ function shuffle(arr) {
 
 // Return shuffled versions
 const SHUFFLED_PLAYERS = shuffle(PLAYERS);
+const SHUFFLED_PLAYER_IMGS = shuffle(PLAYER_IMGS);
 const SHUFFLED_TTRIALS = shuffle(TTRIALS);
 const SHUFFLED_LTRIALS = shuffle(LTRIALS);
 
-// var ltrial = 0;
-// var roundnum = [1, 1, 1, 1];
+// Log the player names and images
+addResults("player_mapping", `"${SHUFFLED_PLAYERS.join("|")}"`, 0);
+addResults("image_mapping",  `"${SHUFFLED_PLAYER_IMGS.join("|")}"`, 0);
+
 var ltrial = 0;
+var ttrial = 0;
 var roundnum = [1, 1, 1, 1];
 var lttscore = 0;
 var tttscore = 0;
+
+function playerImg(playernum) {
+  return SHUFFLED_PLAYER_IMGS[playernum - 1];
+}
 
 function updateFromCurrentLTrial(screen) {
   const trial = SHUFFLED_LTRIALS[ltrial];
@@ -1155,8 +1239,8 @@ function updateFromCurrentLTrial(screen) {
     selected_option = trial.left_option < trial.right_option ? 2 : 1;
     showLTrialResults(screen, selected_option, "right");
   };
-  if (leftImg) leftImg.src = `assets/player${trial.left_option}.png`;
-  if (rightImg) rightImg.src = `assets/player${trial.right_option}.png`;
+  if (leftImg) leftImg.src = playerImg(trial.left_option);
+  if (rightImg) rightImg.src = playerImg(trial.right_option);
   if (leftEl) leftEl.textContent = leftName;
   if (rightEl) rightEl.textContent = rightName;
 }
@@ -1215,8 +1299,6 @@ function showLTrialResults(screen, selected_option, selected_side) {
   }, 2000);
 }
 
-var ttrial = 0;
-
 function updateFromCurrentTTrial(screen) {
   const trial = SHUFFLED_TTRIALS[ttrial];
   addResults(`show_trial_${trial.scenario}`, "", 0);
@@ -1248,8 +1330,8 @@ function updateFromCurrentTTrial(screen) {
     selected_option = trial.right_option;
     showTTrialResults(screen, selected_option, "right");
   };
-  if (leftImg) leftImg.src = `assets/player${trial.left_option}.png`;
-  if (rightImg) rightImg.src = `assets/player${trial.right_option}.png`;
+  if (leftImg) leftImg.src = playerImg(trial.left_option);
+  if (rightImg) rightImg.src = playerImg(trial.right_option);
   if (leftEl) leftEl.textContent = leftName;
   if (rightEl) rightEl.textContent = rightName;
 }
@@ -1374,10 +1456,13 @@ function checkquiz() {
   botQuestionRadios.forEach(radio => {
     if (radio.checked) {
       addResults("bot_detected", "", 0);
-      botdetected();
-      return;
+      isBotDetected = true;
     }
   });
+  if (isBotDetected) {
+    botdetected();
+    return;
+  }
 
   // Select all questions excluding the bot detection question
   const questions = document.querySelectorAll('.quiz-container > li:not(#last-quiz)');
@@ -1405,9 +1490,9 @@ function checkquiz() {
     const checkedRadio = q.querySelector('input[type="radio"]:checked');
 
     // The radio is inside a <label> which is inside an <li>.
-    // We check if that specific parent <li> has the class "correct".
-    const isCorrect = checkedRadio.closest('li').classList.contains('correct');
-    addResults(`check_quiz_${q.id}`, checkedRadio.closest('label').innerText, Number(isCorrect));
+    // We check if that specific parent <li> has the class "opt-hexp38" (correct).
+    const isCorrect = checkedRadio.closest('li').classList.contains('opt-hexp38');
+    addResults(`check_quiz_${q.id}`, `"${checkedRadio.closest('label').innerText}"`, Number(isCorrect));
 
     if (!isCorrect) {
       allCorrect = false;
@@ -1436,7 +1521,7 @@ function checkquiz() {
     // Process visual feedback for the first attempt mistakes
     questions.forEach(q => {
       const checkedRadio = q.querySelector('input[type="radio"]:checked');
-      const isCorrect = checkedRadio.closest('li').classList.contains('correct');
+      const isCorrect = checkedRadio.closest('li').classList.contains('opt-hexp38');
 
       if (isCorrect) {
         q.classList.remove('wronganswer');
@@ -1465,34 +1550,178 @@ function checkquiz() {
 }
 
 function botdetected() {
-  window.alert("Bot detected!");
+  addResults(`botdetected`, "", 0);
+  saveData("0");
+  window.alert("You have failed our validation checks and will be redirected to Prolific.");
+  window.location.href = PROLIFIC_REDIRECT_URL + "C6BUDT2K";
 }
 
 function failedComprehensionChecks() {
-  window.alert("Failed comprehension checks :(");
+  addResults(`failedComprehensionChecks`, "", 0);
+  saveData("0");
+  window.alert("You have failed the comprehension quiz and will be redirected to Prolific.");
+  window.location.href = PROLIFIC_REDIRECT_URL + "C1GETB7Z";
 }
 
 function failedAttentionChecks() {
-  window.alert("Failed attention checks >:(");
+  addResults(`failedAttentionChecks`, "", 0);
+  saveData("0");
+  window.alert("You have failed the attention checks and will be redirected to Prolific.");
+  window.location.href = PROLIFIC_REDIRECT_URL + "C15OWEMO";
+}
+
+function formatMoney(value) {
+  return Number(value).toFixed(2);
 }
 
 function showResults() {
+  const ttscore = lttscore + tttscore;
+  const bonus = formatMoney((ttscore - MINSCORE)*BONUSRATE);
   const div = document.getElementById("results");
   div.style.display = "block";
-  const lscore = document.getElementById("lscore");
-  const tscore = document.getElementById("tscore");
-  lscore.innerHTML = lttscore.toString();
-  tscore.innerHTML = tttscore.toString();
+  const lscoreEl = document.getElementById("lscore");
+  const tscoreEl = document.getElementById("tscore");
+  const bonusEl = document.getElementById("bonus");
+  lscoreEl.innerHTML = lttscore.toString();
+  tscoreEl.innerHTML = tttscore.toString();
+  bonusEl.innerHTML = bonus;
   const button = document.querySelector("#results button");
-  document.onfullscreenchange = function() {
-    document.exitPointerLock();
-    window.alert("Redirect participant to Prolific.");
-  }
-  button.onclick = function() {
-    document.exitFullscreen();
-  }
   addResults(`results_lscore`, "", lttscore);
   addResults(`results_tscore`, "", tttscore);
+  addResults(`results_bonus`, "", bonus);
+  document.onfullscreenchange = function() {
+    document.exitPointerLock();
+  }
+  saveData(bonus);
+}
+
+function saveDataOk() {
+  const erEl = document.getElementById("savedataerror");
+  if (erEl.style.display == "block") {
+    // There was a previous error
+    erEl.style.display == "none";
+    showAlert("Your results were saved successfully!");
+  }
+  const okEl = document.getElementById("savedataok");
+  okEl.style.display = "block";
+  if (document.fullscreenElement)
+    document.exitFullscreen();
+  // Return to Prolific
+  const bt = document.querySelector("#savedataok button");
+  bt.onclick = function() {
+    window.location.href = PROLIFIC_REDIRECT_URL + PROLIFIC_CODE;
+  }
+}
+
+const publicKeyPem = `
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VuAyEA30GDBYJ1isArEI9k1pU/DtCI3wX/eqwKXT69SuDclBY=
+-----END PUBLIC KEY-----
+`;
+
+async function encryptText(text, recipientPublicKey) {
+  // Generate ephemeral X25519 key pair
+  const ephemeral = await crypto.subtle.generateKey(
+    { name: "X25519" },
+    true,
+    ["deriveBits"]
+  );
+
+  // Derive shared secret
+  const sharedSecret = await crypto.subtle.deriveBits(
+    {
+      name: "X25519",
+      public: recipientPublicKey
+    },
+    ephemeral.privateKey,
+    256
+  );
+
+  // Derive AES key
+  const aesKey = await crypto.subtle.importKey(
+    "raw",
+    sharedSecret,
+    { name: "AES-GCM" },
+    false,
+    ["encrypt"]
+  );
+
+  // Encrypt
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+
+  const ciphertext = await crypto.subtle.encrypt(
+    {
+      name: "AES-GCM",
+      iv
+    },
+    aesKey,
+    new TextEncoder().encode(text)
+  );
+
+  // Export ephemeral public key
+  const ephemeralPub = await crypto.subtle.exportKey(
+    "raw",
+    ephemeral.publicKey
+  );
+
+  return {
+    ephemeralPublicKey: btoa(
+      String.fromCharCode(...new Uint8Array(ephemeralPub))
+    ),
+    iv: btoa(
+      String.fromCharCode(...iv)
+    ),
+    ciphertext: btoa(
+      String.fromCharCode(...new Uint8Array(ciphertext))
+    )
+  };
+}
+
+async function importX25519PublicKey(publicKeyPem) {
+  const pem = publicKeyPem
+  .replace(/-----BEGIN PUBLIC KEY-----/g, "")
+  .replace(/-----END PUBLIC KEY-----/g, "")
+  .replace(/\s+/g, "");
+
+  const der = Uint8Array.from(
+    atob(pem),
+                              c => c.charCodeAt(0)
+  );
+
+  return crypto.subtle.importKey(
+    "spki",
+    der.buffer,
+    { name: "X25519" },
+    true,
+    []
+  );
+}
+
+async function saveDataError(bonus) {
+  const erEl = document.getElementById("savedataerror");
+  if (erEl.style.display == "block")
+    showAlert("Error: Your results could not be saved!"); // Already set up
+  else {
+    erEl.style.display = "block";
+    const resultsPre = document.querySelector("pre");
+    try {
+      const publicKey = await importX25519PublicKey(publicKeyPem);
+      const encresults = await encryptText(results, publicKey);
+      resultsPre.textContent = btoa(JSON.stringify(encresults));
+    }
+    catch (error) {
+      resultsPre.textContent = results;
+      window.console.log(error);
+    }
+    document.getElementById("copytext").onclick = async function() {
+      navigator.clipboard.writeText(resultsPre.textContent)
+      .then(() => showAlert("Your results were copied to your clipboard."))
+      .catch(err => showAlert("Your results could not be copied to your clipboard. Please select and copied them manually."));
+    }
+    document.getElementById("sendresults").onclick = async function() {
+      saveData(bonus);
+    }
+  }
 }
 
 function reloadVideo(triggerElement) {
@@ -1531,12 +1760,12 @@ function controlExp() {
     fsElStack.push(fsEl);
     if (fsEl === document.documentElement || fsEl === document.body) {
       // Task started
+      saveStart();
       const startpage = document.getElementById("startpage");
       startpage.style.display = "none";
       // Disable right click
       document.addEventListener("contextmenu", event => event.preventDefault());
       setupInitInstructions();
-      // startTtrials();
     }
     // Else video is fullscreen
   }
@@ -1550,10 +1779,12 @@ function controlExp() {
 
 function abort() {
   addResults(`aborted`, "", 0);
-  window.alert("Aborted: participant will be redirected to Prolific.");
+  saveData("0");
+  window.alert("You have aborted the study and will be redirected to Prolific.");
+  window.location.href = PROLIFIC_REDIRECT_URL + "C102OWGE";
 }
 
-window.onload = function() {
+function fullStart() {
   let start_button = document.querySelector("#startpage button");
   start_button.innerHTML = "I agree to take part in this study";
   start_button.removeAttribute("disabled");
@@ -1566,13 +1797,48 @@ window.onload = function() {
     else {
       showAlert("Please tick all of the checkboxes to confirm your agreement.");
     }
-    // document.documentElement.requestFullscreen();
   }
   document.onfullscreenchange = controlExp;
-
-  // const startpage = document.getElementById("startpage");
-  // startpage.style.display = "none";
-  // // startQuiz();
-  // setupInitInstructions();
 }
 
+function quickTest() {
+  ltrial = 110;
+  ttrial = 110;
+  lttscore = 12282;
+  tttscore = 13440;
+/*
+  const startpage = document.getElementById("startpage");
+  startpage.style.display = "none";
+  showResults();*/
+  let start_button = document.querySelector("#startpage button");
+  start_button.innerHTML = "I agree to take part in this study";
+  start_button.removeAttribute("disabled");
+  start_button.onclick = function() {
+    document.documentElement.requestFullscreen();
+  }
+  document.onfullscreenchange = function() {
+    const fsEl = document.fullscreenElement;
+    if (fsEl) { // Becoming fullscreen
+      fsElStack.push(fsEl);
+      if (fsEl === document.documentElement || fsEl === document.body) {
+        // Task started
+        const startpage = document.getElementById("startpage");
+        startpage.style.display = "none";
+        setupInitInstructions();
+        // startLtrials();
+        // startQuiz();
+        // showResults();
+      }
+      // Else video is fullscreen
+    }
+    else {
+      const lastFsEl = fsElStack.pop();
+      if (lastFsEl === document.documentElement || lastFsEl === document.body) {
+        abort();
+      }
+    }
+  }
+}
+
+window.onload = fullStart;
+//window.onload = quickTest;
