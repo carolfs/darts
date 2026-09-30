@@ -49,7 +49,7 @@ async function saveData(bonus) {
 }
 
 async function saveStart() {
-  const filename = `sub_${code}_${getstrtime()}_start.csv`;
+  const filename = `sub_${code}_nl_${getstrtime()}_start.csv`;
 
   await fetch(storeScriptURL, {
     method: "POST",
