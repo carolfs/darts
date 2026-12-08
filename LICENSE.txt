@@ -1,0 +1,60 @@
+LICENSE
+=======
+
+Copyright (c) 2026 Carolina Feher da Silva and Todd A Hare.
+
+Except where noted below, all contents of this repository (code, data,
+documentation and figures) are licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0).
+
+You are free to:
+
+  - Share: copy and redistribute the material in any medium or format,
+    for any purpose, including commercially.
+  - Adapt: remix, transform and build upon the material, for any purpose,
+    including commercially.
+
+Under the following terms:
+
+  - Attribution: you must give appropriate credit, provide a link to the
+    licence, and indicate whether changes were made.
+  - ShareAlike: if you remix, transform or build upon the material, you
+    must distribute your contributions under the same licence as the
+    original (CC BY-SA 4.0) or a compatible licence.
+  - No additional restrictions: you may not apply legal terms or
+    technological measures that legally restrict others from doing
+    anything the licence permits.
+
+Full legal text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+
+EXCEPTION: THIRD-PARTY DATA IN data_noleagues_abstract.csv
+-----------------------------------------------------------
+
+The file data_noleagues_abstract.csv contains two kinds of rows:
+
+  1. Rows collected in this study. These are covered by CC BY-SA 4.0
+     as described above.
+
+  2. Rows derived from the data published by Hayes and Wedell (2023).
+     These rows are NOT covered by this repository's licence, and the
+     authors of this repository grant no rights in them. They were
+     processed from data that the original authors made publicly
+     available, without a licence, at:
+
+       https://osf.io/h4z8u
+
+     Original publication:
+
+       Hayes, W. M., & Wedell, D. H. (2023). Reinforcement learning in
+       and out of context: The effects of attentional focus. Journal of
+       Experimental Psychology: Learning, Memory, and Cognition, 49(8),
+       1193-1217. https://doi.org/10.1037/xlm0001145
+
+     The rows are included here only so that our analyses can be
+     reproduced. If you want to reuse them for any other purpose, obtain
+     the original data from the OSF repository above, cite the original
+     publication, and check with the original authors where necessary.
+
+Any rights that the original authors hold in their data are unaffected
+by this licence.
