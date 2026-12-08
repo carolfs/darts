@@ -58,3 +58,21 @@ The file data_noleagues_abstract.csv contains two kinds of rows:
 
 Any rights that the original authors hold in their data are unaffected
 by this licence.
+
+
+EXCEPTION: UNIVERSITY LOGOS
+---------------------------
+
+The following files are the logos of the University of Surrey and the
+University of Zurich:
+
+  task/cndl/assets/surrey.png
+  task/cndl/assets/uzh.png
+  task/cndn/assets/surrey.png
+  task/cndn/assets/uzh.png
+
+These logos are the property of their respective universities. They are
+NOT covered by this repository's licence, and the authors of this
+repository grant no rights in them. They are included only so that the
+task appears as it did to participants. If you reuse or adapt the task,
+remove or replace these files.
